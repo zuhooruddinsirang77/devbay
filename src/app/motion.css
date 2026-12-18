@@ -1,0 +1,28 @@
+/* ── Scroll reveals ────────────────────────────────────────────────────────────
+   Headings, tiles and panels animate in each time they come up into view while scrolling down, and stay exactly where
+   they are while scrolling up. RevealOnce.tsx adds `js-reveal` to <html> and `data-shown` to each element as it
+   appears; without JavaScript, or with reduced motion, everything is simply shown in place. */
+.slide-l, .slide-r { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  /* waiting to be seen */
+  .js-reveal :is(.slide-l, .slide-r, .slide-fade, .hp-tile, .pg-panel, .pg-visual, .vt-panel, .px-rise):not([data-shown]) { opacity: 0; }
+  .js-reveal .hs-rule:not([data-shown])::after { transform: scaleX(0); }
+
+  /* the two halves of a title meet from either side */
+  .slide-r[data-shown] { animation: slide-from-right .6s cubic-bezier(.33, 1, .68, 1) both; }
+  .slide-l[data-shown] { animation: slide-from-left .6s cubic-bezier(.33, 1, .68, 1) both; }
+  .slide-fade[data-shown] { animation: slide-fade .45s ease-out .08s both; }
+  /* tiles and panels settle into place; neighbours follow a beat later (--i) */
+  :is(.hp-tile, .pg-panel, .pg-visual, .vt-panel, .px-rise)[data-shown] { animation: rise .6s cubic-bezier(.33, 1, .68, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  /* photographs ease back to size behind their frame */
+  .hp-front[data-shown] img { animation: settle 1.4s cubic-bezier(.23, 1, .32, 1) both; }
+  .hs-rule[data-shown]::after { animation: draw 1.2s cubic-bezier(.23, 1, .32, 1) both; }
+  /* reached while scrolling up: shown in place, no movement */
+  .js-reveal [data-still], .js-reveal [data-still] img, .js-reveal .hs-rule[data-still]::after { animation: none; }
+}
+@keyframes slide-from-right { from { opacity: 0; translate: min(var(--slide, 30vw), 12vw) 0; } 40% { opacity: 1; } }
+@keyframes slide-from-left { from { opacity: 0; translate: calc(min(var(--slide, 30vw), 12vw) * -1) 0; } 40% { opacity: 1; } }
+@keyframes slide-fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; translate: 0 40px; } 45% { opacity: 1; } }
+@keyframes settle { from { scale: 1.12; } }
+@keyframes draw { from { transform: scaleX(0); } }

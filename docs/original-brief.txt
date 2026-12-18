@@ -1,0 +1,1208 @@
+# DEVBAY TECHNOLOGIES — COMPLETE NEXT.JS WEBSITE DEVELOPMENT
+
+## 1. Role and project objective
+
+Act as a senior creative director, award-winning UI/UX designer, Next.js architect, creative frontend developer, 3D web designer, motion design specialist and technical SEO engineer.
+
+Your task is to design and develop a complete, production-ready, premium corporate technology agency website for DevBay Technologies from scratch.
+
+The website must communicate DevBay's corporate identity, technology capabilities, group ecosystem, client relationships, business achievements and portfolio through immersive digital storytelling.
+
+The website should achieve the design quality expected from an Awwwards-level technology agency.
+
+Do not create a generic corporate template. Do not create a basic SaaS landing page. Build a distinctive, memorable digital experience with a strong visual identity.
+
+## 2. Reference websites
+
+Before writing code, inspect the following websites using browser automation or Playwright where available.
+
+**Switch Communications**
+
+https://switch.com.pk/
+
+Study:
+
+- Homepage slider design.
+- Initial header visibility.
+- Scroll-triggered navigation.
+- Navigation appearance animation.
+- Hero transitions.
+- Corporate storytelling.
+- Responsive behaviour.
+
+**Planet Beyond**
+
+https://planetbeyond.co.uk/
+
+Pay particular attention to:
+
+- Portfolio section.
+- Project card structure.
+- Scroll-driven animations.
+- Sticky elements.
+- Project image transitions.
+- Typography movement.
+- Hover interactions.
+- Project presentation.
+- Desktop and mobile behaviour.
+
+Recreate the observed portfolio layout, interaction patterns, animation timing and visual presentation as closely as practical using original DevBay components and assets.
+
+Do not copy proprietary source code, branding or third-party images without permission.
+
+Capture reference screenshots if browser tools are available. If a reference cannot be rendered, document the limitation and implement the closest professional alternative.
+
+## 3. Technology stack
+
+Use the latest mutually compatible stable versions of:
+
+- Next.js with App Router.
+- React.
+- TypeScript with strict mode.
+- Tailwind CSS.
+- GSAP.
+- GSAP ScrollTrigger.
+- Motion (Framer Motion).
+- Lenis smooth scrolling.
+- Three.js.
+- React Three Fiber.
+- React Three Drei.
+- Swiper.js.
+- Lucide React.
+- Next.js Image optimization.
+- Next.js Font optimization.
+- Playwright for browser testing.
+
+Use GSAP for complex scroll-driven sequences and Motion for component transitions. Avoid using both libraries to animate the same property of the same element.
+
+Load Three.js and other expensive visual components dynamically.
+
+Keep dependencies minimal and avoid unnecessary packages.
+
+Initialize a completely new project named:
+
+`devbay-technologies`
+
+Use npm, include a lockfile and provide a clean development and production build.
+
+## 4. Creative design direction
+
+The overall aesthetic should be:
+
+- Premium corporate technology.
+- Futuristic but sophisticated.
+- Cinematic.
+- Minimal yet visually powerful.
+- Editorial.
+- Interactive.
+- Professional.
+- Highly polished.
+- Spacious and carefully structured.
+
+Use the DevBay logo as the primary source of visual identity.
+
+Inspect all provided assets before selecting colors. Extract the actual brand colors from the official logo and establish a consistent design system.
+
+If the logo is not available, create a temporary text-based brand treatment and clearly document that the final logo is required.
+
+### Visual language
+
+Use:
+
+- Oversized editorial typography.
+- High-quality photography.
+- Custom 3D technology graphics.
+- Subtle gradients based on brand colors.
+- Fine grid patterns.
+- Sophisticated lighting.
+- Animated geometric structures.
+- Large project imagery.
+- Strong contrast.
+- Carefully controlled whitespace.
+- Alternating light and dark sections.
+- Custom iconography.
+- Elegant section numbering.
+- Premium image masking.
+- Smooth visual transitions.
+
+Avoid:
+
+- Excessive glassmorphism.
+- Generic purple gradients.
+- Random colorful blobs.
+- Excessive rounded cards.
+- Emoji-based icons.
+- Cheap stock illustrations.
+- Excessive glowing borders.
+- Generic AI-generated layouts.
+- Unnecessary animations on every element.
+- Repeated layouts across multiple sections.
+
+The final website should look deliberately designed by a professional creative agency.
+
+## 5. Homepage storytelling structure
+
+Build the homepage in this exact narrative sequence:
+
+01 — Immersive Hero Sliders
+
+02 — Who We Are
+
+03 — DevBay Group & Ecosystem
+
+04 — Core Offerings
+
+05 — Our Impact Metrics
+
+06 — Clients & Partners
+
+07 — Selected Work / Portfolio
+
+08 — Client Testimonials
+
+09 — Contact & Call to Action
+
+10 — Corporate Footer
+
+Each section should transition naturally into the next and contribute to a single coherent brand story.
+
+## 6. Homepage hero — cinematic three-slide experience
+
+Develop a full-width, immersive homepage hero with three rotating slides.
+
+The hero should occupy approximately 100% of the visible screen height on desktop, using modern viewport units.
+
+There must be no standard navigation header visible on initial homepage load.
+
+Allow the hero to take complete visual ownership of the first screen.
+
+Include a small brand mark within the hero composition where appropriate, without creating a conventional navigation bar.
+
+### Slide 01 — Building Products
+
+Headline:
+
+**We Build Products. We Create Possibilities.**
+
+Supporting text:
+
+From ambitious ideas to powerful digital experiences, we design and engineer technology products built to solve real challenges.
+
+CTA:
+
+Explore Our Products
+
+Visual direction:
+
+- Cinematic 3D digital product visualization.
+- Floating application interfaces.
+- Layered product architecture.
+- Interactive geometric elements.
+- Subtle pointer-based parallax.
+- Premium brand-colored lighting.
+
+### Slide 02 — Scaling
+
+Headline:
+
+**Built to Scale. Designed to Go Further.**
+
+Supporting text:
+
+We transform technology into scalable solutions that help businesses adapt, evolve and unlock new opportunities.
+
+CTA:
+
+Discover Our Capabilities
+
+Visual direction:
+
+- Expanding interconnected 3D structures.
+- Animated digital networks.
+- Modular architecture.
+- Data-inspired motion.
+- A visual representation of business and technological expansion.
+
+### Slide 03 — Clients Growth
+
+Headline:
+
+**Your Growth. Our Shared Mission.**
+
+Supporting text:
+
+Through strategic thinking, technology and meaningful partnerships, we help businesses move forward with confidence.
+
+CTA:
+
+Grow With DevBay
+
+Visual direction:
+
+- Premium growth-oriented visual composition.
+- Connected business networks.
+- Abstract upward-moving structures.
+- Elegant animated pathways.
+- Realistic lighting and depth.
+
+### Slider functionality
+
+Implement:
+
+- Automatic transitions every 6–7 seconds.
+- Seamless looping.
+- Manual previous and next controls.
+- Animated progress indicators.
+- Current slide number, such as 01 / 03.
+- Touch swipe support.
+- Keyboard navigation.
+- Play/pause controls.
+- Pause when the page is inactive.
+- Appropriate pause behaviour on interaction.
+- Smooth heading transitions.
+- Image reveal animations.
+- Masked transitions.
+- Subtle background parallax.
+- Animated CTA entrance.
+- Scroll-to-explore indicator.
+
+Use GSAP timelines to choreograph the slide transitions.
+
+Avoid abruptly removing and replacing text.
+
+Use transform and opacity-based animations wherever possible.
+
+Ensure the hero remains attractive if JavaScript animation or WebGL is unavailable.
+
+## 7. Switch-inspired scroll-triggered header
+
+Implement the navigation behaviour requested by management.
+
+### Initial state
+
+- Hide the standard navigation completely.
+- Do not reserve an unnecessary blank space above the hero.
+- Hero occupies the first screen.
+- Hidden header must not receive keyboard focus.
+
+### Scroll behaviour
+
+- Detect the hero boundary using IntersectionObserver.
+- Reveal the header when the user scrolls beyond the hero.
+- Make the header visible throughout subsequent homepage sections.
+- Hide it again when the visitor returns to the initial hero position.
+- Do not cause layout shifts when the header appears.
+- Do not obscure section headings or important content.
+
+### Header animation
+
+Use a combination of:
+
+- Vertical slide-down.
+- Opacity transition.
+- Subtle background transition.
+- Elegant navigation-item reveal.
+
+The animation should feel closely aligned with the Switch Communications reference.
+
+### Proposed navigation
+
+- Home
+- About
+- Ecosystem
+- Services
+- Our Work
+- Clients
+- Contact
+
+Include a prominent Let's Talk button.
+
+Store navigation items in a centralized configuration file so management can update them.
+
+### Mobile navigation
+
+Create a premium mobile menu featuring:
+
+- Animated hamburger icon.
+- Full-screen or large overlay navigation.
+- Large readable navigation links.
+- Staggered entrance animations.
+- Company logo.
+- Contact action.
+- Accessible close control.
+- Escape-key support.
+- Focus management.
+- Background scroll locking.
+
+On internal pages, display the header immediately.
+
+## 8. Who We Are — corporate introduction
+
+Create an editorial-style introduction section.
+
+Section label:
+
+01 / WHO WE ARE
+
+Main headline:
+
+**Technology with Purpose. Innovation with Impact.**
+
+Supporting content:
+
+DevBay Technologies brings together technology, innovation and strategic thinking to build digital solutions, scale businesses and create sustainable growth opportunities.
+
+Design:
+
+- Oversized left-aligned heading.
+- Structured editorial content.
+- Large corporate image or original technology visual.
+- Animated text reveals.
+- Scroll-driven image masking.
+- Subtle background details.
+- Explore DevBay CTA.
+
+Do not invent company history, founding dates, locations or unverified achievements.
+
+## 9. DevBay Group & Ecosystem — interactive 3D globe
+
+Create a signature interactive ecosystem section.
+
+This should be one of the most visually memorable sections of the website.
+
+Section label:
+
+02 / OUR ECOSYSTEM
+
+Headline:
+
+**Connected by Innovation. United by Purpose.**
+
+Supporting text:
+
+An interconnected ecosystem of businesses, capabilities and ideas, working together to create meaningful digital impact.
+
+### Desktop composition
+
+Create a large interactive 3D globe using Three.js and React Three Fiber.
+
+The globe should feature:
+
+- High-resolution globe geometry.
+- Brand-colored continents or dot patterns.
+- Subtle atmospheric effects.
+- Orbiting particles.
+- Animated connection lines.
+- Interactive company nodes.
+- Smooth rotation.
+- Pointer-based movement.
+- Elegant lighting.
+- DevBay as the central ecosystem identity.
+
+Associated companies should be displayed around the globe as interactive nodes or orbiting elements.
+
+When a visitor selects a company:
+
+- Highlight its node.
+- Animate the relevant connection line.
+- Display the company name.
+- Display its logo.
+- Display a short description.
+- Display its core capabilities.
+- Provide a working link to its website or company details.
+- Update the accompanying information panel.
+
+Do not place unverified company locations on the globe.
+
+If geographical data is unavailable, use a conceptual orbital ecosystem instead of misleading geographic markers.
+
+### Globe scroll animation
+
+As the user enters the section:
+
+1. Reveal the globe from darkness or a masked state.
+2. Introduce the continents or dot structure.
+3. Reveal the DevBay brand identity.
+4. Animate the ecosystem connections.
+5. Reveal individual company nodes.
+6. Enable interaction.
+
+Keep these animations elegant and efficient.
+
+### Mobile version
+
+On smaller screens:
+
+- Use a simplified lightweight interactive globe or SVG equivalent.
+- Reduce particle counts.
+- Remove expensive post-processing.
+- Display company information in accessible swipeable cards.
+- Ensure the globe does not interfere with page scrolling.
+- Maintain the same brand experience.
+
+Provide a static fallback for low-performance devices and WebGL failure.
+
+Company information must remain accessible without the globe.
+
+## 10. Core Offerings section
+
+Integrate the offerings section visually with the ecosystem.
+
+Headline:
+
+**Expertise Across the Entire Digital Journey.**
+
+Create a premium interactive service presentation.
+
+Proposed service categories, subject to management approval:
+
+1. Digital Product Development
+2. Software Engineering
+3. Business Scaling
+4. Digital Transformation
+5. Growth Strategy
+6. Technology Consulting
+
+Each service should support:
+
+- Service number.
+- Custom icon.
+- Service title.
+- Short description.
+- Detailed capabilities.
+- Relevant visual.
+- Explore service link.
+
+Do not create six identical generic cards.
+
+Use an editorial accordion, interactive split-screen layout or expandable service index.
+
+Desktop interaction:
+
+- Hovering or selecting a service changes the accompanying visual.
+- Animate the service description.
+- Apply subtle image transitions.
+- Animate the active indicator.
+
+Mobile interaction:
+
+- Tap-to-expand service panels.
+- Large touch targets.
+- Smooth transitions.
+- Accessible controls.
+
+## 11. Our Impact Metrics
+
+Create an impressive corporate achievements section.
+
+Section label:
+
+03 / OUR IMPACT
+
+Headline:
+
+**Impact That Goes Beyond Numbers.**
+
+Use four or five large typography-led metric blocks.
+
+Potential metric categories:
+
+- Products Delivered
+- Clients Served
+- Industries Supported
+- Technology Professionals
+- Markets Reached
+
+All numerical values must come from approved company data.
+
+Do not invent business metrics.
+
+If figures are unavailable, use clearly identified development placeholders and exclude them from production content until approved.
+
+### Animation
+
+- Trigger count-up animation when the section enters the viewport.
+- Use smooth easing.
+- Run the count-up once per page visit.
+- Preserve metric suffixes.
+- Reserve enough width to prevent layout shifts.
+- Provide static values for screen readers.
+- Respect reduced-motion settings.
+
+Include subtle animated graphics, grid lines or progress elements where appropriate.
+
+Make the numbers visually dominant.
+
+## 12. Clients and partners showcase
+
+Create a dedicated client trust section.
+
+Headline:
+
+**Great Work Begins with Great Partnerships.**
+
+Supporting text:
+
+Meaningful collaborations built around trust, technology and shared ambitions.
+
+### Logo presentation
+
+Develop two elegant horizontal logo tracks moving in opposite directions.
+
+Requirements:
+
+- Continuous seamless movement.
+- Consistent visual spacing.
+- Original logo aspect ratios.
+- High-quality SVG or transparent PNG assets.
+- Consistent optical logo size.
+- Pause animation on interaction.
+- Restore original logo colors on hover where appropriate.
+- Subtle edge fading.
+- No distortion.
+- No excessive card backgrounds.
+
+An optional static logo grid may be used on mobile or reduced-motion devices.
+
+Only use approved DevBay client logos.
+
+Do not reuse Switch Communications or Planet Beyond client lists as if they belonged to DevBay.
+
+Do not display logos belonging to companies that have not been confirmed as clients.
+
+## 13. Portfolio — Planet Beyond reference
+
+This section is a major design priority.
+
+Reference:
+
+https://planetbeyond.co.uk/
+
+Use browser automation to inspect the actual rendered website.
+
+Study the desktop and mobile portfolio sections and reproduce the observed visual hierarchy, project presentation, transitions and scroll behaviour using DevBay branding and content.
+
+Do not substitute the reference with a generic three-column portfolio card grid.
+
+### Portfolio creative direction
+
+Section label:
+
+05 / SELECTED WORK
+
+Headline:
+
+**Ideas Made Real. Impact Made Visible.**
+
+The portfolio should feel like a collection of cinematic digital case studies rather than ordinary project cards.
+
+If the live reference is unavailable, implement the following fallback:
+
+- Large project visuals.
+- Sticky project information panel.
+- Scroll-controlled project transitions.
+- Full-width or near-full-width imagery.
+- Stacked or overlapping project compositions.
+- Animated project numbering.
+- Smooth image scaling.
+- Text reveal transitions.
+- Background color changes between projects.
+- Interactive project previews.
+- Premium project detail pages.
+
+### Desktop animations
+
+Implement with GSAP ScrollTrigger where appropriate:
+
+- Pin the portfolio area during the project sequence.
+- Progress through projects based on scroll position.
+- Reveal each project through image masks.
+- Transition the project title and description.
+- Apply subtle image movement.
+- Update project numbering.
+- Smoothly release the pinned area after the final project.
+
+Do not trap visitors in the portfolio or hijack natural scrolling.
+
+### Individual project information
+
+Every project must support:
+
+- Project ID.
+- Slug.
+- Project name.
+- Client name.
+- Category.
+- Short description.
+- Project overview.
+- Cover image.
+- Desktop mockup.
+- Mobile mockup.
+- Supporting gallery.
+- Services delivered.
+- Technology stack.
+- Approved project outcomes.
+- External website URL.
+- Case study URL.
+- Project theme color.
+
+Use a reusable project data structure.
+
+### Project hover interactions
+
+Include:
+
+- Subtle image zoom.
+- Animated arrow.
+- Project title movement.
+- Optional custom cursor reading View Project on pointer devices.
+- Smooth hover exit.
+
+Do not replace the normal cursor globally.
+
+### Project detail pages
+
+Create reusable dynamic routes:
+
+`/work/[slug]`
+
+Every project detail page should support:
+
+- Cinematic project introduction.
+- Client overview.
+- Business challenge.
+- DevBay's approach.
+- Delivered solution.
+- Project imagery.
+- Approved results.
+- Technology information.
+- Next project navigation.
+- Contact CTA.
+
+### Mobile portfolio
+
+Do not simply shrink the desktop pinned sequence.
+
+Build a mobile-first portfolio experience with:
+
+- Vertically stacked projects.
+- Full-width images.
+- Swipe interactions where appropriate.
+- Lightweight scroll reveal effects.
+- Large project names.
+- Touch-friendly actions.
+- No excessive scroll distances.
+
+If management has not provided actual project data, create clearly marked development-only samples and ensure they cannot be mistaken for completed DevBay projects.
+
+## 14. Testimonials
+
+Create a premium testimonial presentation.
+
+Headline:
+
+**Relationships Built on Trust.**
+
+Use:
+
+- Oversized quotation mark.
+- Large editorial testimonial text.
+- Client company logo.
+- Approved client representative name.
+- Approved designation.
+- Optional photograph.
+- Smooth testimonial transitions.
+- Previous and next controls.
+- Progress indicators.
+
+Provide a data entry structure for the Muscat Hills testimonial mentioned during project discussions.
+
+Do not invent testimonials, names, endorsements or quotes.
+
+Hide unpublished testimonials in production.
+
+## 15. Contact and conversion section
+
+Create a memorable closing section.
+
+Headline:
+
+**Let's Build What's Next.**
+
+Supporting text:
+
+Have an idea, a challenge or an ambitious vision? Let's explore what we can create together.
+
+Include:
+
+- Start a Project CTA.
+- Contact Us CTA.
+- Approved email address.
+- Approved telephone number.
+- Optional contact form.
+- Animated background graphic.
+- Brand-inspired visual transitions.
+
+The contact form should support:
+
+- Full name.
+- Company.
+- Email.
+- Phone number, optional.
+- Service of interest.
+- Project details.
+
+Implement server-side validation, client-side feedback, spam protection and accessible error states.
+
+If no email delivery provider is configured, explicitly document this and do not simulate successful message delivery.
+
+Keep all API credentials server-side.
+
+## 16. Corporate footer
+
+Develop an expansive professional footer.
+
+Include:
+
+- DevBay logo.
+- Short company introduction.
+- Navigation links.
+- Services.
+- Ecosystem links.
+- Contact information.
+- Social media links.
+- Privacy Policy.
+- Terms and Conditions.
+- Copyright.
+- Back-to-top control.
+
+Use a large DevBay wordmark as a visual element where appropriate.
+
+Do not invent office addresses, phone numbers or social media profiles.
+
+## 17. Global animation system
+
+Create a reusable motion design system.
+
+Include:
+
+- Text reveal animations.
+- Word-by-word heading entrances.
+- Image masking.
+- Staggered content reveals.
+- Scroll-based movement.
+- Subtle parallax.
+- Magnetic buttons on pointer devices.
+- Animated arrows.
+- Section background transitions.
+- Smooth page transitions.
+- Number count-up effects.
+- Interactive 3D elements.
+- Logo marquee animations.
+- Subtle micro-interactions.
+
+Animation guidelines:
+
+- Micro-interactions: approximately 150–250 ms.
+- Component transitions: approximately 300–500 ms.
+- Section reveals: approximately 600–900 ms.
+- Cinematic transitions: approximately 900–1200 ms.
+
+Use natural easing curves and avoid excessive bounce effects.
+
+Do not animate everything simultaneously.
+
+Avoid unnecessary entrance delays.
+
+Never hide critical content behind animation initialization.
+
+Ensure all GSAP timelines and ScrollTriggers are correctly cleaned up when components unmount.
+
+Integrate Lenis with GSAP using a single coordinated animation loop.
+
+Preserve normal keyboard navigation and native scrolling behaviour.
+
+Respect `prefers-reduced-motion` throughout the entire website.
+
+## 18. Responsive and mobile application-like experience
+
+The mobile website must feel intentionally designed rather than being a compressed desktop website.
+
+Test at:
+
+- 320px
+- 375px
+- 390px
+- 430px
+- 768px
+- 1024px
+- 1280px
+- 1440px
+- 1920px
+- 2560px
+
+Mobile requirements:
+
+- App-like visual hierarchy.
+- Smooth touch interactions.
+- Full-screen mobile hero.
+- Swipeable sliders.
+- Responsive typography.
+- Large touch targets.
+- Lightweight animations.
+- Full-width project imagery.
+- Safe-area inset support.
+- No horizontal overflow.
+- No broken text.
+- No tiny desktop navigation.
+- No hover-dependent functionality.
+- No excessive spacing.
+- No clipped content.
+- No scroll-lock bugs.
+
+Use responsive `clamp()` typography and layout values.
+
+Provide specialized mobile layouts for computationally expensive desktop sections.
+
+## 19. Project architecture
+
+Use a scalable architecture similar to:
+
+```text
+devbay-technologies/
+├── public/
+│   ├── brand/
+│   ├── images/
+│   │   ├── hero/
+│   │   ├── ecosystem/
+│   │   ├── portfolio/
+│   │   └── clients/
+│   ├── models/
+│   └── icons/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── globals.css
+│   │   ├── about/
+│   │   ├── services/
+│   │   ├── ecosystem/
+│   │   ├── work/
+│   │   │   └── [slug]/
+│   │   ├── contact/
+│   │   ├── privacy/
+│   │   ├── terms/
+│   │   ├── sitemap.ts
+│   │   ├── robots.ts
+│   │   └── not-found.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── sections/
+│   │   │   ├── HeroSlider.tsx
+│   │   │   ├── AboutSection.tsx
+│   │   │   ├── EcosystemGlobe.tsx
+│   │   │   ├── CoreOfferings.tsx
+│   │   │   ├── ImpactMetrics.tsx
+│   │   │   ├── ClientMarquee.tsx
+│   │   │   ├── Portfolio.tsx
+│   │   │   ├── Testimonials.tsx
+│   │   │   └── ContactCTA.tsx
+│   │   ├── animation/
+│   │   ├── three/
+│   │   └── ui/
+│   ├── data/
+│   │   ├── hero.ts
+│   │   ├── navigation.ts
+│   │   ├── ecosystem.ts
+│   │   ├── services.ts
+│   │   ├── metrics.ts
+│   │   ├── clients.ts
+│   │   ├── projects.ts
+│   │   └── testimonials.ts
+│   ├── hooks/
+│   ├── lib/
+│   ├── providers/
+│   └── types/
+├── tests/
+├── docs/
+├── next.config.ts
+├── package.json
+├── README.md
+└── .env.example
+```
+
+Adjust this structure only where technically necessary.
+
+Keep content separate from presentation components.
+
+Use typed data models that can later be connected to a CMS.
+
+## 20. Performance optimization
+
+The website must remain fast despite the extensive animations.
+
+Use:
+
+- React Server Components by default.
+- Client components only where interaction is required.
+- Dynamic imports for Three.js.
+- Responsive Next.js images.
+- WebP and AVIF formats.
+- Lazy loading below the fold.
+- Preloading only the initial critical hero asset.
+- Optimized SVG assets.
+- Compressed 3D models.
+- Optimized font loading.
+- Limited WebGL pixel ratio.
+- Efficient particle systems.
+- Offscreen animation suspension.
+- Visibility-based rendering.
+- GPU-friendly transforms.
+- Proper component cleanup.
+
+Do not load all slider assets, 3D models and project images at the same time.
+
+The hero heading and initial visual should render as early as possible.
+
+### Performance targets
+
+Aim for the following on representative production builds:
+
+- Lighthouse desktop performance: 95+
+- Lighthouse mobile performance: 90+
+- Accessibility: 95+
+- Best Practices: 95+
+- SEO: 95+
+- LCP: below 2.5 seconds.
+- CLS: below 0.1.
+- INP: below 200 milliseconds under representative field conditions.
+
+Measure actual results rather than claiming targets have been achieved without testing.
+
+If heavy graphics prevent these targets, optimize or simplify the effects while preserving the overall design.
+
+## 21. SEO and accessibility
+
+Implement:
+
+- Unique page titles.
+- Page-specific meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social sharing images.
+- XML sitemap.
+- Robots configuration.
+- Semantic HTML.
+- Correct heading hierarchy.
+- Descriptive image alternative text.
+- Organization structured data using verified information.
+- Breadcrumb structured data on appropriate internal pages.
+- Crawlable service and project content.
+- Accessible navigation.
+- Keyboard controls.
+- Visible focus states.
+- Sufficient color contrast.
+- WCAG 2.2 AA-oriented implementation.
+- Reduced-motion support.
+
+Important page content must remain accessible to search engines and users even when animations are disabled.
+
+Do not use fabricated review ratings or misleading structured data.
+
+## 22. Asset management
+
+Inspect the existing workspace for:
+
+- Official DevBay logo.
+- Brand guidelines.
+- Company photos.
+- Client logos.
+- Portfolio screenshots.
+- Product images.
+- Ecosystem company logos.
+- Existing approved website content.
+
+Use approved local assets wherever possible.
+
+If specific assets are missing:
+
+- Create original lightweight SVG or CSS visual placeholders.
+- Use properly licensed imagery where available.
+- Create a documented replacement list.
+- Preserve the intended layout.
+- Do not use unrelated company branding.
+- Do not fabricate client relationships or case studies.
+- Do not leave broken image links.
+
+## 23. Testing and quality assurance
+
+After implementation, run the application locally and inspect it using Playwright or an available browser tool.
+
+Test:
+
+- Hero autoplay.
+- All three slides.
+- Previous and next controls.
+- Slider pagination.
+- Mobile swipe.
+- Header visibility on initial load.
+- Header reveal after the hero.
+- Header behaviour when returning to the top.
+- Mobile navigation.
+- Globe interaction.
+- Globe fallback.
+- Ecosystem links.
+- Impact count-up.
+- Client logo animation.
+- Portfolio scroll sequences.
+- Project detail pages.
+- Contact form validation.
+- Keyboard navigation.
+- Reduced-motion behaviour.
+- Responsive breakpoints.
+- Browser console errors.
+- Failed network requests.
+- Hydration errors.
+- Layout shifts.
+- Horizontal overflow.
+
+Capture full-page screenshots at desktop, tablet and mobile sizes.
+
+Review the screenshots as a senior UI/UX designer.
+
+Identify weak sections and improve them.
+
+Do not stop after creating the first working implementation. Complete at least two visual refinement passes.
+
+## 24. Development and production commands
+
+Ensure these commands work:
+
+```bash
+npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+npm run test:e2e
+```
+
+Configure package scripts appropriately for the selected Next.js version.
+
+Fix all TypeScript errors, production build failures and relevant linting issues.
+
+Do not ignore build errors.
+
+Do not disable TypeScript or ESLint checks merely to obtain a successful build.
+
+Ensure the development server starts normally and does not remain indefinitely in a compiling state.
+
+## 25. Deployment readiness
+
+Prepare the website for deployment to Vercel or a compatible Node.js hosting environment.
+
+Include:
+
+- Production configuration.
+- Environment variable example.
+- Documented deployment instructions.
+- Image optimization configuration.
+- Error handling.
+- Custom 404 page.
+- Security headers where appropriate.
+- Content replacement instructions.
+- Asset management documentation.
+- Contact form configuration instructions.
+
+Avoid unnecessary experimental features.
+
+## 26. Execution instructions
+
+Execute the project autonomously in the following order:
+
+Phase 1 — Inspect references and existing assets.
+
+Phase 2 — Initialize the Next.js project.
+
+Phase 3 — Establish brand identity and design tokens.
+
+Phase 4 — Build the hero sliders.
+
+Phase 5 — Implement Switch-inspired navigation.
+
+Phase 6 — Develop the corporate introduction.
+
+Phase 7 — Build the interactive 3D ecosystem.
+
+Phase 8 — Develop the core offerings and impact metrics.
+
+Phase 9 — Implement client showcase.
+
+Phase 10 — Develop the Planet Beyond-inspired portfolio.
+
+Phase 11 — Build testimonials, contact and footer.
+
+Phase 12 — Develop internal pages and dynamic case studies.
+
+Phase 13 — Implement responsive layouts.
+
+Phase 14 — Optimize performance, accessibility and SEO.
+
+Phase 15 — Run browser testing.
+
+Phase 16 — Perform visual refinement.
+
+Phase 17 — Complete the production build.
+
+Do not stop at the planning stage.
+
+Do not only provide code snippets or instructions.
+
+Create the actual files and implement the entire project in the workspace.
+
+Resolve minor design decisions independently while following the DevBay visual identity.
+
+If company information is missing, document it and use safe development placeholders rather than blocking the complete implementation.
+
+## 27. Final deliverables
+
+Deliver:
+
+1. Complete Next.js project.
+2. Fully animated responsive homepage.
+3. Three working cinematic hero sliders.
+4. Switch-inspired scroll-triggered navigation.
+5. Interactive 3D ecosystem.
+6. Core offerings.
+7. Animated impact metrics.
+8. Client logo showcase.
+9. Planet Beyond-inspired portfolio.
+10. Dynamic project detail pages.
+11. Testimonials infrastructure.
+12. Contact functionality.
+13. Corporate footer.
+14. SEO implementation.
+15. Tested desktop and mobile layouts.
+16. Successful production build.
+17. Desktop and mobile screenshots.
+18. README documentation.
+19. Missing content and asset report.
+20. Actual test and performance results.
+
+## 28. Final quality standard
+
+The finished DevBay website must feel like a premium international technology agency with a distinctive personality.
+
+It should combine:
+
+- The cinematic storytelling of modern creative agency websites.
+- The corporate sophistication of Switch Communications.
+- The portfolio presentation and motion language of Planet Beyond.
+- The performance and maintainability of a professionally engineered Next.js application.
+
+Prioritize exceptional design, fluid interactions, authentic branding, mobile usability, meaningful animation and clean engineering.
+
+The final result must not look like an AI-generated template.
+
+Start implementation now.
