@@ -112,18 +112,28 @@ export default function DotGlobe({ selected, onSelect }: Props) {
       tmp[0] = X / m; tmp[1] = Y / m; tmp[2] = Z / m;
     };
 
+    const ocean = {
+      light: ['#ffffff', '#edf8f8', '#d1e9eb', '#a6cfd3'],
+      dark: ['#16467f', '#0c2a56', '#061734', '#030c20'],
+    };
+    const landTones = {
+      light: [['#538b944d', .0052], ['#297a8399', .006], ['#076870cc', .0068]],
+      dark: [['rgba(110,160,230,.3)', .0052], ['rgba(125,175,240,.52)', .006], ['rgba(155,200,252,.78)', .0068]],
+    } as const;
     const draw = (now: number) => {
       const w = state.size; if (!w) return;
+      const light = document.documentElement.dataset.theme === 'light';
+      const palette = light ? 'light' : 'dark';
       const R = w * .44, cx = w / 2, cy = w / 2, v = view.current;
       const cl = Math.cos(v.lon * RAD), sl = Math.sin(v.lon * RAD), cp = Math.cos(v.lat * RAD), sp = Math.sin(v.lat * RAD);
       ctx.clearRect(0, 0, w, w);
 
       // atmosphere + sphere body, lit softly from the upper left
       const halo = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.11);
-      halo.addColorStop(0, 'rgba(40,130,255,.42)'); halo.addColorStop(1, 'rgba(30,100,230,0)');
+      halo.addColorStop(0, light ? '#21677424' : 'rgba(40,130,255,.42)'); halo.addColorStop(1, light ? '#21677400' : 'rgba(30,100,230,0)');
       ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, cy, R * 1.11, 0, TAU); ctx.fill();
       const body = ctx.createRadialGradient(cx - R * .4, cy - R * .45, R * .05, cx, cy, R);
-      body.addColorStop(0, '#16467f'); body.addColorStop(.42, '#0c2a56'); body.addColorStop(.8, '#061734'); body.addColorStop(1, '#030c20');
+      [0, .42, .8, 1].forEach((stop, i) => body.addColorStop(stop, ocean[palette][i]));
       ctx.fillStyle = body; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
 
       // land dots, bucketed by how directly they face the viewer so each bucket is one fill; warm dots are city lights
@@ -136,17 +146,17 @@ export default function DotGlobe({ selected, onSelect }: Props) {
         const b = z2 < .38 ? 0 : z2 < .72 ? 1 : 2, buf = cool[b];
         buf[used[b]++] = px; buf[used[b]++] = py;
       }
-      const tone = [['rgba(110,160,230,.3)', .0052], ['rgba(125,175,240,.52)', .006], ['rgba(155,200,252,.78)', .0068]] as const;
+      const tone = landTones[palette];
       for (let b = 0; b < 3; b++) {
         ctx.fillStyle = tone[b][0]; ctx.beginPath(); const r = R * tone[b][1], buf = cool[b];
         for (let i = 0; i < used[b]; i += 2) { ctx.moveTo(buf[i] + r, buf[i + 1]); ctx.arc(buf[i], buf[i + 1], r, 0, TAU); }
         ctx.fill();
       }
-      ctx.fillStyle = 'rgba(255,184,92,.92)'; ctx.beginPath(); { const r = R * .0062; for (let i = 0; i < used[3]; i += 2) { ctx.moveTo(lights[i] + r, lights[i + 1]); ctx.arc(lights[i], lights[i + 1], r, 0, TAU); } } ctx.fill();
+      ctx.fillStyle = light ? '#109788' : 'rgba(255,184,92,.92)'; ctx.beginPath(); { const r = R * .0062; for (let i = 0; i < used[3]; i += 2) { ctx.moveTo(lights[i] + r, lights[i + 1]); ctx.arc(lights[i], lights[i + 1], r, 0, TAU); } } ctx.fill();
 
-      // blue rim light along the lower-left limb
+      // A narrow rim keeps the globe distinct from the page.
       const rim = ctx.createRadialGradient(cx, cy, R * .78, cx, cy, R);
-      rim.addColorStop(0, 'rgba(60,150,255,0)'); rim.addColorStop(1, 'rgba(70,170,255,.5)');
+      rim.addColorStop(0, light ? '#e3ffff00' : 'rgba(60,150,255,0)'); rim.addColorStop(1, light ? '#e3ffff70' : 'rgba(70,170,255,.5)');
       ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
 
       // country outlines: glowing fills in each country's colour, brighter for the selected / hovered one
@@ -200,7 +210,7 @@ export default function DotGlobe({ selected, onSelect }: Props) {
           }
         };
         ctx.lineCap = 'round'; trace(); ctx.lineWidth = 5; ctx.strokeStyle = `rgb(${rgb} / ${hotArc ? .22 : .1})`; ctx.stroke();
-        trace(); ctx.lineWidth = 1.6; ctx.strokeStyle = hotArc ? 'rgb(235 250 255 / .95)' : `rgb(${rgb} / .6)`; ctx.stroke();
+        trace(); ctx.lineWidth = 1.6; ctx.strokeStyle = light ? (hotArc ? '#00645f' : '#31828a99') : hotArc ? 'rgb(235 250 255 / .95)' : `rgb(${rgb} / .6)`; ctx.stroke();
         if (pulse >= 0) {
           const x = pts[pulse * 3], y = pts[pulse * 3 + 1], z = pts[pulse * 3 + 2], z1 = x * sl + z * cl, z2 = y * sp + z1 * cp;
           if (z2 > .02) { const px = cx + (x * cl - z * sl) * R, py = cy - (y * cp - z1 * sp) * R, g = ctx.createRadialGradient(px, py, 0, px, py, R * .05); g.addColorStop(0, 'rgb(255 255 255 / 1)'); g.addColorStop(.3, `rgb(${rgb} / .8)`); g.addColorStop(1, `rgb(${rgb} / 0)`); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, R * .05, 0, TAU); ctx.fill(); }
@@ -270,6 +280,9 @@ export default function DotGlobe({ selected, onSelect }: Props) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(performance.now());
     };
     const sizer = new ResizeObserver(resize); sizer.observe(host); resize();
+    // Reduced motion can leave the canvas idle when the theme changes.
+    const theme = new MutationObserver(() => draw(performance.now()));
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const watcher = new IntersectionObserver(([e]) => { state.visible = e.isIntersecting; if (state.visible) kick(); }, { rootMargin: '120px' });
     watcher.observe(host);
 
@@ -318,7 +331,7 @@ export default function DotGlobe({ selected, onSelect }: Props) {
     cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', leave);
     kick();
     return () => {
-      cancelAnimationFrame(state.raf); sizer.disconnect(); watcher.disconnect(); removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(state.raf); sizer.disconnect(); watcher.disconnect(); theme.disconnect(); removeEventListener('scroll', onScroll);
       cv.removeEventListener('pointerdown', down); cv.removeEventListener('pointermove', move); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); cv.removeEventListener('pointerleave', leave);
     };
   }, [selected, onSelect]);

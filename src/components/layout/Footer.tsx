@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { BrandImage } from '@/components/ui/Brand';
 import Link from 'next/link';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { company } from '@/data/company';
@@ -22,7 +22,7 @@ export default function Footer() {
     <div className="ft-beam" aria-hidden="true"><div className="ft-beam-run"><span /><span /></div></div>
     <div className="ft-grid">
       <div className="ft-brand">
-        <Link href="/" aria-label="DevBay Technologies home"><Image src="/brand/devbay-logo.png" alt="DevBay" width={1129} height={298} /></Link>
+        <Link href="/" aria-label="DevBay Technologies home"><BrandImage /></Link>
         <p>We don’t deliver services. We build partnerships.</p>
         <ul className="ft-social">{socialLinks.map(l => <li key={l.id}>{l.href
           ? <a href={l.href} target="_blank" rel="noreferrer" aria-label={`DevBay on ${l.label} (opens in a new tab)`}><SocialIcon id={l.id} /></a>

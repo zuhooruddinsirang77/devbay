@@ -1,7 +1,6 @@
 /* Inner pages (About, Services, Work, Contact, Careers, legal). Everything lives under .px and follows the theme through these variables. */
 .px { --bg: #050d14; --band: #08141c; --card: #0c1a22; --line: rgb(255 255 255 / .14); --ink: #fff; --mute: rgb(255 255 255 / .76); --acc: #7ff3e6; --on: #03211f; --bad: #ff9d8f; --wash: rgb(127 243 230 / .12);
   --slide: 10vw; overflow: clip; background: var(--bg); color: var(--ink); font-family: var(--font-hero), 'Segoe UI', system-ui, sans-serif; font-size: 18px; line-height: 1.6; }
-:root[data-theme='light'] .px { --bg: #e4e9eb; --band: #d6dde0; --card: #fff; --line: #d5d8df; --ink: #111748; --mute: #4b5563; --acc: #08736b; --on: #fff; --bad: #b3261e; --wash: rgb(8 115 107 / .1); }
 .px :where(h1, h2, h3, p, ul, ol, dl, dt, dd, figure, blockquote) { margin: 0; padding: 0; }
 .px ul, .px ol { list-style: none; }
 .px a { color: inherit; text-decoration: none; }

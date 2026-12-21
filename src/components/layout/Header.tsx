@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
@@ -7,13 +7,23 @@ import Brand from '@/components/ui/Brand';
 import ThemeToggle from '@/components/ui/ThemeToggle';
 import { mobileNavigation, navigation } from '@/data/site';
 
+/** Same source of truth as ThemeToggle: <html data-theme>. */
+const subscribeTheme = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  return () => observer.disconnect();
+};
+const isLight = () => document.documentElement.dataset.theme === 'light';
+
 export default function Header() {
   const path = usePathname();
   const [pastHero, setPastHero] = useState(false);
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const visible = path !== '/' || pastHero;
+  const light = useSyncExternalStore(subscribeTheme, isLight, () => false);
+  // Light theme: the white bar is always shown (the hero's own dark nav row is hidden in CSS).
+  const visible = path !== '/' || pastHero || light;
   useEffect(() => {
     const hero = document.getElementById('home');
     if (!hero || path !== '/') return;

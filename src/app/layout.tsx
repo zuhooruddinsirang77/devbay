@@ -11,6 +11,8 @@ import './premium.css';
 import './theme.css';
 import './motion.css';
 import './buttons.css';
+import './header.css';
+import './light-theme.css';
 /** Runs before first paint so a saved light theme never flashes dark. Dark is the default; there is no system-preference detection. */
 const themeScript = `try{var t=localStorage.getItem('devbay-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`;
 const display = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-display', display: 'swap' });

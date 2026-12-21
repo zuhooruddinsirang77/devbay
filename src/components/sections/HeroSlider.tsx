@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, CirclePlay, Menu, 
 import { heroNav, slides, socialLinks, type HeroIcon } from '@/data/site';
 import { SocialIcon } from '@/components/ui/SocialIcons';
 import ThemeToggle from '@/components/ui/ThemeToggle';
+import { BrandImage } from '@/components/ui/Brand';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import './hero.css';
@@ -88,7 +89,7 @@ export default function HeroSlider() {
   </div>;
   return <section id="home" className="dbh" aria-label="DevBay introduction" aria-roledescription="carousel">
     <div className="dbh-top">
-      <Link href="/" className="dbh-logo" aria-label="DevBay Technologies home"><Image src="/brand/devbay-logo.png" alt="DevBay" width={1129} height={298} loading="eager" fetchPriority="high" /></Link>
+      <Link href="/" className="dbh-logo" aria-label="DevBay Technologies home"><BrandImage eager /></Link>
       <HeroNav />
       <ThemeToggle className="dbh-theme" />
       <Link href="/contact" className="dbh-cta">Get in Touch <ArrowUpRight aria-hidden="true" /></Link>

@@ -1,12 +1,11 @@
-/* One primary button across the site: the hero's mint "Explore" button. Same colour, radius, weight and hover in both themes.
-   `:root` lifts these above each section's own button rules, whatever order the stylesheets load in. */
+/* Components share the primary action tokens. The hero has its own lighting. */
 :root {
   --btn-bg: #7ff3e6; --btn-bg-hover: #a2f8ee; --btn-ink: #03282d; --btn-radius: 12px;
 }
 :root :is(.px a.px-btn:not([data-kind='line']), .px button.px-btn, .pg a.pg-cta, .hs a.hp-all, .ft a.ft-cta, body .header a.header-cta, .mobile-menu a.button) {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 30px; border: 1px solid var(--btn-bg); border-radius: var(--btn-radius);
   background: var(--btn-bg); color: var(--btn-ink); font-family: var(--font-hero), 'Segoe UI', system-ui, sans-serif; font-size: 17px; font-weight: 700; line-height: 1; text-decoration: none;
-  box-shadow: 0 8px 24px rgb(0 0 0 / .28); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1);
+  box-shadow: var(--btn-shadow, 0 8px 24px rgb(0 0 0 / .28)); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1);
 }
 :root :is(.px a.px-btn:not([data-kind='line']), .px button.px-btn, .pg a.pg-cta, .hs a.hp-all, .ft a.ft-cta, body .header a.header-cta, .mobile-menu a.button) svg { width: 19px; height: 19px; color: currentColor; }
 /* size variants: the doubled class outranks the shared :is() rule above, which takes the weight of its heaviest selector */
@@ -16,12 +15,10 @@
 :root .ft a.ft-cta.ft-cta.ft-cta { min-height: 48px; padding: 0 22px; font-size: 15.5px; }
 @media (hover: hover) {
   :root :is(.px a.px-btn:not([data-kind='line']), .px button.px-btn:not(:disabled), .pg a.pg-cta, .hs a.hp-all, .ft a.ft-cta, body .header a.header-cta, .mobile-menu a.button):hover {
-    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink); transform: translateY(-2px); box-shadow: 0 10px 28px rgb(0 0 0 / .32), 0 0 0 3px rgb(127 243 230 / .3);
+    background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-ink); transform: translateY(-2px); box-shadow: var(--btn-hover-shadow, 0 10px 28px rgb(0 0 0 / .32), 0 0 0 3px rgb(127 243 230 / .3));
   }
 }
 :root :is(.px a.px-btn, .px button.px-btn, .pg a.pg-cta, .hs a.hp-all, .ft a.ft-cta, body .header a.header-cta, .mobile-menu a.button):active { transform: scale(.97); }
-/* light pages: a softer shadow and a fine teal edge so the mint shape holds on white */
-:root[data-theme='light'] :is(.px a.px-btn:not([data-kind='line']), .px button.px-btn, .pg a.pg-cta, .hs a.hp-all, body .header a.header-cta, .mobile-menu a.button) { border-color: #4fd9c9; box-shadow: 0 10px 22px -12px rgb(8 115 107 / .55); }
 /* secondary button: an outline with the same shape */
 :root .px a.px-btn[data-kind='line'] { min-height: 54px; border-radius: var(--btn-radius); font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { :root :is(.px .px-btn, .pg a.pg-cta, .hs a.hp-all, .ft a.ft-cta, body .header a.header-cta) { transition: none; } }

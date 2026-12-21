@@ -1,0 +1,56 @@
+/* Header polish. Loaded after buttons.css so it wins over the older header rules in globals / premium / theme / buttons.
+   Goals: a contained layout (logo left, nav centred, actions grouped right), calmer type, a quiet hairline instead of
+   heavy shadows, pill hover/active states for the links, and a compact CTA. Selectors are doubled (`:root:root`) only
+   where the older rules use very heavy `:is()` selectors that would otherwise outrank these. */
+
+/* ── Layout: same 6vw gutter as the page content so the logo and CTA line up with the hero text ───────────────────────────── */
+:root:root body .header .header-inner {
+  max-width: none; min-height: 80px; padding: 10px clamp(20px, 6vw, 120px); gap: 20px;
+  display: flex; align-items: center; justify-content: flex-start;
+}
+:root:root body .header .brand-logo img { height: clamp(44px, 3.7vw, 54px); }
+:root:root body .header .header-inner nav { margin-inline: auto; align-items: center; gap: 4px; }
+:root:root body .header .header-inner .header-theme { margin-inline: 0; }
+:root:root body .header-cta { margin-left: 0; }
+
+/* ── Nav links: pill hover and a tinted pill for the current page ───────────────────────────────────────────── */
+:root:root body .header nav a {
+  min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap;
+  transition: color .18s ease, background-color .18s ease;
+}
+:root:root body .header nav a::after { display: none; }
+:root:root body .header nav a[aria-current] { color: #fff; background: rgb(255 255 255 / .1); font-weight: 600; }
+@media (hover: hover) { :root:root body .header nav a:hover { background: rgb(255 255 255 / .07); } }
+
+/* ── Theme toggle: smaller, quieter ring ────────────────────────────────────────────────────────────────────── */
+:root:root body .header .header-theme { width: 40px; height: 40px; border-width: 1px; border-color: rgb(255 255 255 / .22); }
+:root:root body .header .header-theme svg { width: 18px; height: 18px; }
+:root:root body .header .header-theme:hover { transform: none; }
+
+/* ── CTA: compact, flat, no glow ───────────────────────────────────────────────────────────────────────────────── */
+:root:root body .header a.header-cta.header-cta {
+  min-height: 42px; padding: 0 18px; gap: 8px; border-radius: 10px; font-size: 14.5px; font-weight: 600; box-shadow: none;
+}
+:root:root body .header a.header-cta.header-cta svg { width: 16px; height: 16px; transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) {
+  :root:root body .header a.header-cta.header-cta:hover { transform: none; box-shadow: 0 6px 18px -8px rgb(43 217 200 / .55); }
+  :root:root body .header a.header-cta.header-cta:hover svg { transform: translate(2px, -2px); }
+}
+
+/* The sticky bar keeps the same dark finish across themes. */
+:root:root body .header { background: rgb(5 15 20 / .86); border-bottom: 1px solid rgb(255 255 255 / .08); }
+
+/* ── Tighter desktops: keep everything on one line ─────────────────────────────────────────────────────────────── */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root:root body .header .header-inner { gap: 12px; padding-inline: 20px; }
+  :root:root body .header nav a { padding: 0 10px; font-size: 14px; }
+  :root:root body .header a.header-cta.header-cta { padding: 0 14px; font-size: 14px; }
+}
+@media (max-width: 1023px) {
+  :root:root body .header .header-inner .header-theme { margin-left: auto; }
+  .header .menu-toggle { flex: none; }
+}
+@media (max-width: 767px) {
+  :root:root body .header .header-inner { gap: 10px; padding-inline: 20px; }
+  :root:root body .header .brand-logo img { height: clamp(38px, 12vw, 44px); }
+}
