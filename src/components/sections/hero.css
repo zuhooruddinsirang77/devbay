@@ -63,7 +63,7 @@
 .dbh-body { position: absolute; z-index: 3; left: calc(105 * var(--u)); top: calc(50% + 44 * var(--u)); transform: translateY(-50%); width: calc(1200 * var(--u)); }
 .dbh-eyebrow { display: flex; align-items: center; height: calc(20 * var(--u)); font-size: max(11px, calc(19.5 * var(--u))); font-weight: 500; line-height: 1; letter-spacing: .26em; text-transform: uppercase; }
 .dbh-eyebrow i { display: block; width: calc(68 * var(--u)); height: max(2px, calc(3.5 * var(--u))); margin-left: calc(11 * var(--u)); background: var(--teal); border-radius: 2px; }
-.dbh-title { margin-top: calc(26 * var(--u)); font-size: calc(var(--ts, 92) * var(--u)); font-weight: 600; line-height: calc(var(--ts, 92) * .95 * var(--u)); letter-spacing: 0; }
+.dbh-title { margin-top: calc(26 * var(--u)); font-size: calc(var(--ts, 92) * var(--u)); font-weight: 650; line-height: calc(var(--ts, 92) * .95 * var(--u)); letter-spacing: 0; }
 .dbh-line { display: block; white-space: nowrap; }
 .dbh-light { font-weight: 300; font-size: calc(var(--ts, 92) * .86 * var(--u)); letter-spacing: -.015em; }
 .dbh-accent { color: var(--teal); }

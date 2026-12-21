@@ -254,8 +254,7 @@
 
   /* services: legible side cards, firmer heading */
   .cs { --mute: #3b4452; }
-  .cs-head h2 { font-weight: 400; }
-  .cs-head h2 strong { font-weight: 900; }
+  .cs-head h2, .cs-head h2 strong { font-weight: 650; }
   .cs .cs-card { opacity: .9; }
   .cs-slide[data-active='true'] .cs-card { opacity: 1; }
   .cs-tilt img { filter: saturate(.95) brightness(.92); }

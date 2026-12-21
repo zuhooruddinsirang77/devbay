@@ -18,7 +18,7 @@
 /* copy */
 .pg-eyebrow { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--aqua); }
 .pg-eyebrow::after { content: ''; width: clamp(36px, 4vw, 70px); height: 2px; background: var(--aqua); opacity: .8; }
-.pg .pg-copy h2 { margin-top: 20px; font-family: var(--font-hero), 'Segoe UI', sans-serif !important; font-size: clamp(40px, 4.2vw, 76px); font-weight: 700; line-height: 1.04; letter-spacing: -.02em; color: #fff; }
+.pg .pg-copy h2 { margin-top: 20px; font-family: var(--font-hero), 'Segoe UI', sans-serif !important; font-size: clamp(40px, 4.2vw, 76px); font-weight: 650; line-height: 1.04; letter-spacing: -.02em; color: #fff; }
 .pg .pg-copy h2 em { display: block; font-style: normal; color: var(--aqua); }
 .pg-lede { margin-top: 20px; max-width: 38ch; font-size: clamp(15px, 1.2vw, 19px); line-height: 1.55; color: rgb(255 255 255 / .86); }
 .pg a.pg-cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; min-height: 52px; padding: 0 28px; border-radius: 14px; background: #fff; font-size: 16px; font-weight: 600; color: #07131f; box-shadow: 0 14px 30px -14px rgb(0 0 0 / .8); transition: transform .2s, background .2s; }
@@ -85,7 +85,7 @@
 .pg-impact { display: grid; grid-template-columns: minmax(170px, .8fr) minmax(0, 3.4fr); align-items: center; gap: clamp(16px, 2vw, 32px); max-width: 1800px; margin: clamp(14px, 1.4vw, 22px) auto 0; padding: clamp(12px, 1.3vw, 18px) clamp(24px, 3.2vw, 56px); border-radius: 20px; border: 1px solid rgb(255 255 255 / .18);
   background: radial-gradient(50% 160% at 50% 130%, rgb(255 150 60 / .16), transparent 65%), linear-gradient(180deg, rgb(255 255 255 / .07), rgb(255 255 255 / .03)); backdrop-filter: blur(10px); box-shadow: 0 30px 60px -34px rgb(0 0 0 / .9); }
 .pg-impact-title { font-size: clamp(22px, 2.1vw, 34px); font-weight: 600; line-height: 1.15; }
-.pg-impact-title em { font-style: normal; font-weight: 700; color: var(--aqua); }
+.pg-impact-title em { font-style: normal; font-weight: 650; color: var(--aqua); }
 .pg-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pg-stat { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); padding: 6px clamp(14px, 2vw, 36px); border-left: 1px solid rgb(255 255 255 / .22); }
 .pg-stat-icon { flex: none; width: clamp(34px, 3.2vw, 54px); height: clamp(34px, 3.2vw, 54px); stroke-width: 1.3; }

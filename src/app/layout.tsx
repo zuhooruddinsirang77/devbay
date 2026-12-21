@@ -16,7 +16,7 @@ const themeScript = `try{var t=localStorage.getItem('devbay-theme');document.doc
 const display = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-display', display: 'swap' });
 const text = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-text', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
-const hero = Figtree({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700', '800', '900'], variable: '--font-hero', display: 'swap' });
+const hero = Figtree({ subsets: ['latin'], variable: '--font-hero', display: 'swap' });
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl || 'http://localhost:3001'),
