@@ -58,11 +58,6 @@
 .dbh-image { object-fit: cover; object-position: center; }
 .dbh-shade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(90deg, rgb(4 9 14 / .42) 0%, rgb(4 9 14 / .12) 48%, rgb(4 9 14 / 0) 70%), linear-gradient(180deg, rgb(4 9 14 / .4) 0%, rgb(4 9 14 / 0) 16%, rgb(4 9 14 / 0) 80%, rgb(4 9 14 / .3) 100%); }
-/* Slide 2 art is a centred 3:2 scene: park it on the right and fade its edges into the hero so the copy stays on clean navy. */
-.dbh-image-2 { inset: auto 0 auto auto !important; top: 8% !important; width: 61% !important; height: 86% !important; object-fit: cover; object-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 62% 54% at 58% 50%, #000 60%, transparent 100%); mask-image: radial-gradient(ellipse 62% 54% at 58% 50%, #000 60%, transparent 100%); }
-.dbh-slide-2 { background: radial-gradient(70% 90% at 72% 55%, #08203a 0%, #050d18 62%, #050a10 100%); }
-.dbh-slide-2 .dbh-shade { background: linear-gradient(90deg, rgb(4 9 14 / .8) 0%, rgb(4 9 14 / .6) 36%, rgb(4 9 14 / 0) 58%), linear-gradient(180deg, rgb(4 9 14 / .4) 0%, rgb(4 9 14 / 0) 14%, rgb(4 9 14 / 0) 66%, rgb(4 9 14 / .9) 100%); }
 .dbh-slide-1 .dbh-shade { background: linear-gradient(90deg, rgb(4 9 14 / .9) 0%, rgb(4 9 14 / .74) 34%, rgb(4 9 14 / .3) 56%, rgb(4 9 14 / 0) 74%), linear-gradient(180deg, rgb(4 9 14 / .55) 0%, rgb(4 9 14 / 0) 16%, rgb(4 9 14 / 0) 78%, rgb(4 9 14 / .4) 100%); }
 /* the shorter copy sits centred in the space under the navigation bar */
 .dbh-body { position: absolute; z-index: 3; left: calc(105 * var(--u)); top: calc(50% + 44 * var(--u)); transform: translateY(-50%); width: calc(1200 * var(--u)); }

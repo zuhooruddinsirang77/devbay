@@ -38,7 +38,7 @@ export const slides: HeroSlide[] = [
       { icon: 'chart', line1: 'Business', line2: 'Growth' },
     ],
     image: '/images/hero/devbay-hero-1.webp',
-    alt: 'A hand holding a stylus over a tablet that shows analytics dashboards and a glowing city of towers with a tree',
+    alt: 'A laptop showing a rising growth chart in front of a glowing globe, cloud, settings, analytics and database icons',
   },
   {
     title: [{ parts: [{ text: 'From Idea' }] }, { parts: [{ text: 'to Scale', accent: true }] }],
@@ -52,7 +52,7 @@ export const slides: HeroSlide[] = [
       { icon: 'code', line1: 'Engineering', line2: '& Launch' },
     ],
     image: '/images/hero/devbay-hero-2.webp',
-    alt: 'Glass cards labelled Ideate, Launch, Build, Scale, Design and Enhance orbiting a glowing code cube on a platform',
+    alt: 'A glowing cloud of servers on a platform, ringed by code, mobile, database, settings, network and security icons',
   },
   {
     title: [{ parts: [{ text: 'Technology That' }] }, { parts: [{ text: 'Grows Business', accent: true }] }],
@@ -65,7 +65,7 @@ export const slides: HeroSlide[] = [
       { icon: 'bars', line1: 'Scale', line2: 'For Growth' },
     ],
     image: '/images/hero/devbay-hero-3.webp',
-    alt: 'A glowing globe above a glass cube with a rising growth chart, surrounded by code, cloud, settings and layers icons',
+    alt: 'A glowing light bulb leading up a path of code, settings and rocket icons to a city skyline and a rising arrow',
   },
 ];
 /** Figures from the DevBay Corporate Profile 2026. */
