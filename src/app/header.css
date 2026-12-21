@@ -15,7 +15,8 @@
 
 /* ── Nav links: pill hover and a tinted pill for the current page ───────────────────────────────────────────── */
 :root:root body .header nav a {
-  min-height: 40px; padding: 0 14px; border-radius: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.005em; white-space: nowrap;
+  min-height: 40px; padding: 0 14px; border-radius: 10px; white-space: nowrap;
+  font-size: 15px; font-weight: 500; letter-spacing: -.005em;
   transition: color .18s ease, background-color .18s ease;
 }
 :root:root body .header nav a::after { display: none; }

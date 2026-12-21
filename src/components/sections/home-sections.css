@@ -180,7 +180,7 @@
 @media (prefers-reduced-motion: no-preference) { .vt-item { transition: transform .55s cubic-bezier(.23, 1, .32, 1), opacity .4s ease; } }
 @media (hover: hover) and (pointer: fine) { .vt-play:hover { transform: scale(1.08); } }
 @media (max-width: 899px) {
-  .vt-stage { --cw: min(74vw, 340px); container-type: normal; }
+  .vt-stage { --cw: min(86vw, 380px); container-type: normal; }
   .vt-item[data-pos='prev'], .vt-item[data-pos='next'] { opacity: 0; pointer-events: none; transform: translateX(-50%) scale(.9); }
   .vt-card { font-size: calc(var(--cw) * .056); }
 }
