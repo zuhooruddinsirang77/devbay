@@ -43,6 +43,24 @@ function Stat({ value, suffix, label, icon }: { value: number; suffix: string; l
   </li>;
 }
 
+type Country = (typeof globalPresence)[number];
+
+/** One country's count line, project or service rows and the "view all" link. `ghost` is an invisible copy used only to hold the height. */
+function CountryList({ country, ghost = false }: { country: Country; ghost?: boolean }) {
+  return <>
+    <p className="pg-count">{country.count !== undefined ? `${country.count} Projects` : country.items === globalPresence[0].items ? 'Projects' : 'Our Services'}</p>
+    <ul>{country.items.map(p => { const Icon = itemIcons[p.icon]; return <li key={p.name}><Link href={p.href} tabIndex={ghost ? -1 : undefined}>
+      <span className="pg-thumb">{p.image && !ghost ? <Image src={p.image} alt="" fill sizes="120px" /> : <Icon aria-hidden="true" />}</span>
+      <span className="pg-proj"><strong>{p.name}<br />{p.kind}</strong><small>{p.tags}</small></span>
+      <ArrowUpRight className="pg-proj-go" aria-hidden="true" />
+    </Link></li>; })}</ul>
+    <Link href={country.link.href} className="pg-all" tabIndex={ghost ? -1 : undefined}>{country.link.label} <ArrowUpRight aria-hidden="true" /></Link>
+  </>;
+}
+
+/** One country per distinct list of items (the services list is shared by most countries). */
+const sizers = globalPresence.filter((c, i, all) => all.findIndex(o => o.items === c.items) === i);
+
 /** The globe tours the countries every TOUR_MS, and waits TOUR_IDLE after someone drags it or picks a country. */
 const TOUR_MS = 3000, TOUR_IDLE = 8000;
 
@@ -92,14 +110,12 @@ export default function GroupEcosystem() {
           <span className="pg-panel-title">{country.name}{country.count !== undefined && <span className="pg-title-m"> Projects ({country.count})</span>}</span>
           <ChevronDown className="pg-chev" aria-hidden="true" />
         </button>
-        <div id="pg-list" key={selected} className="pg-list">
-          <p className="pg-count">{country.count !== undefined ? `${country.count} Projects` : country.items === globalPresence[0].items ? 'Projects' : 'Our Services'}</p>
-          <ul>{country.items.map(p => { const Icon = itemIcons[p.icon]; return <li key={p.name}><Link href={p.href}>
-            <span className="pg-thumb">{p.image ? <Image src={p.image} alt="" fill sizes="120px" /> : <Icon aria-hidden="true" />}</span>
-            <span className="pg-proj"><strong>{p.name}<br />{p.kind}</strong><small>{p.tags}</small></span>
-            <ArrowUpRight className="pg-proj-go" aria-hidden="true" />
-          </Link></li>; })}</ul>
-          <Link href={country.link.href} className="pg-all">{country.link.label} <ArrowUpRight aria-hidden="true" /></Link>
+        {/* Every list sits in one grid cell, so the panel is always as tall as the tallest one and nothing around it moves when the country changes. */}
+        <div className="pg-stage">
+          <div id="pg-list" key={selected} className="pg-list">
+            <CountryList country={country} />
+          </div>
+          {sizers.filter(c => c.items !== country.items).map(c => <div key={c.key} className="pg-list pg-ghost" aria-hidden="true"><CountryList country={c} ghost /></div>)}
         </div>
       </div>
     </div>

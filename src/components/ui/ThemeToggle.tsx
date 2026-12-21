@@ -19,7 +19,7 @@ function applyTheme(next: Theme, x: number, y: number) {
   const commit = () => {
     root.dataset.theme = next;
     try { localStorage.setItem(THEME_KEY, next); } catch { /* storage can be blocked; the choice then lasts for this visit only */ }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#f3f4f6' : '#050f14');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#e4e9eb' : '#050f14');
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || typeof document.startViewTransition !== 'function') { commit(); return; }

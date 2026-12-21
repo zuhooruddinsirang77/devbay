@@ -28,7 +28,7 @@
 /* globe */
 .pg-globe { position: relative; width: 100%; aspect-ratio: 1; }
 .pg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
-.pg-hint { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgb(8 20 40 / .6); border: 1px solid rgb(255 255 255 / .16); font-size: 12px; letter-spacing: .04em; color: rgb(255 255 255 / .72); white-space: nowrap; pointer-events: none; }
+.pg-hint { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgb(8 20 40 / .6); border: 1px solid rgb(255 255 255 / .16); font-size: 12px; letter-spacing: .04em; color: rgb(255 255 255 / .72); white-space: nowrap; pointer-events: none; }
 .pg-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0; will-change: transform; overflow: visible; }
 .pg-pin-label { position: absolute; display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 7px; border-radius: 999px; background: rgb(6 16 34 / .84); backdrop-filter: blur(6px); border: 1.5px solid rgb(255 255 255 / .3); box-shadow: 0 10px 22px -10px rgb(0 0 0 / .9); text-align: left; white-space: nowrap; transition: border-color .2s, box-shadow .2s; }
 .pg-pin-label > span { display: grid; gap: 2px; }
@@ -58,7 +58,10 @@
 .pg-chev { width: 22px; height: 22px; transition: transform .25s; }
 .pg-panel[data-open='false'] .pg-chev { transform: rotate(-90deg); }
 .pg-panel[data-open='false'] .pg-list { display: none; }
-.pg-list { display: grid; gap: 10px; padding-top: 4px; animation: pg-in .4s ease both; }
+.pg-stage { display: grid; min-width: 0; }
+.pg-stage > * { grid-area: 1 / 1; min-width: 0; }
+.pg-list { display: grid; align-content: start; gap: 10px; padding-top: 4px; animation: pg-in .4s ease both; }
+.pg-ghost { visibility: hidden; pointer-events: none; animation: none; }
 @keyframes pg-in { from { opacity: 0; transform: translateY(8px); } }
 .pg-count { display: flex; align-items: center; gap: 14px; padding: 2px 4px; font-size: 18px; font-weight: 600; }
 .pg-count::after { content: ''; width: 44px; height: 2px; background: var(--aqua); }

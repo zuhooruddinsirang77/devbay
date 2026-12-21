@@ -4,7 +4,7 @@
    script in layout.tsx, toggled by ThemeToggle). Every light rule lives under
    `:root[data-theme='light']` so it out-ranks the dark rules without !important.
 
-   Light palette (contrast on #f3f4f6, computed):
+   Light palette (contrast on #e9ebee, computed):
      ink   #0a1a22   16.6:1   body text and headings
      muted #455b66    6.7:1   secondary text
      teal  #08736b    4.6:1   accent text, links, primary fills (white text on it: 5.0:1)
@@ -48,12 +48,12 @@
    Graphite-and-grey: soft grey bands that alternate for rhythm, off-white cards for depth,
    graphite text and one muted deep-teal accent. */
 :root[data-theme='light'] {
-  --lt-page: #f3f4f6; --lt-band: #e5e7eb; --lt-band-hi: #f9fafb; --lt-card: #ffffff; --lt-card-2: #f3f4f6;
+  --lt-page: #e4e9eb; --lt-band: #d6dde0; --lt-band-hi: #f0f2f4; --lt-card: #ffffff; --lt-card-2: #e4e9eb;
   --lt-ink: #111827; --lt-muted: #4b5563; --lt-line: rgb(17 24 39 / .14); --lt-line-strong: rgb(17 24 39 / .3);
   --lt-teal: #08736b; --lt-deep: #075f59; --lt-blue: #1f55b8;
   --lt-shadow: 0 18px 36px -22px rgb(17 24 39 / .45), 0 2px 6px -2px rgb(17 24 39 / .1);
-  --lt-hero: 243 244 246;      /* rgb triplets so gradients can fade the artwork into the page */
-  --lt-hero-lo: 236 238 241;
+  --lt-hero: 228 233 235;      /* rgb triplets so gradients can fade the artwork into the page */
+  --lt-hero-lo: 214 221 224;
 
   /* Toggle in each context */
   .header-theme { color: var(--lt-ink); border-color: var(--lt-line-strong); }
@@ -62,7 +62,7 @@
   .theme-toggle:focus-visible { outline-color: var(--lt-teal); }
 
   /* ── Sticky header + mobile menu ─────────────────────────────────────── */
-  body .header { background: rgb(243 244 246 / .94); border-bottom-color: var(--lt-line); box-shadow: 0 10px 24px -22px rgb(17 24 39 / .5); }
+  body .header { background: rgb(233 235 238 / .94); border-bottom-color: var(--lt-line); box-shadow: 0 10px 24px -22px rgb(17 24 39 / .5); }
   body .header .brand, body .header .brand * { color: var(--lt-teal); }
   body .header nav a { color: var(--lt-muted); }
   body .header nav a:hover, body .header nav a[aria-current] { color: var(--lt-ink); }
@@ -75,7 +75,7 @@
 
 
   /* ── Our Global Projects (.pg) ───────────────────────────────────────── */
-  .pg { --aqua: #08736b; color: var(--lt-ink); background: linear-gradient(180deg, #fcfcfd 0%, #f7f8fa 100%); border-top: 1px solid var(--lt-line); }
+  .pg { --aqua: #08736b; color: var(--lt-ink); background: #e4e9eb; border-top: 1px solid var(--lt-line); }
   .pg::before { opacity: .5; background: radial-gradient(circle, rgb(40 60 85 / .22) 0.6px, transparent 1.1px) 0 0 / 54px 54px, radial-gradient(circle, rgb(40 60 85 / .13) 0.5px, transparent 1px) 27px 27px / 54px 54px; }
   .pg-mountains { opacity: .4; }
   .pg .pg-copy h2 { color: var(--lt-ink); }
@@ -85,7 +85,7 @@
   .pg-pin small { color: var(--lt-muted); }
   .pg-pin.is-active .pg-pin-label { box-shadow: 0 0 0 3px rgb(var(--pin) / .22), 0 0 20px rgb(var(--pin) / .32), 0 12px 24px -12px rgb(17 24 39 / .5); }
   .pg-flag { box-shadow: 0 0 0 1px rgb(17 24 39 / .2); }
-  .pg-panel { border-color: var(--lt-line); background: linear-gradient(180deg, #ffffff, #f3f4f6); box-shadow: var(--lt-shadow); }
+  .pg-panel { border-color: var(--lt-line); background: linear-gradient(180deg, #ffffff, #e9ebee); box-shadow: var(--lt-shadow); }
   .pg-panel-head { border-color: var(--lt-line); background: var(--lt-card-2); }
   .pg-panel-head:hover { background: #eceef1; }
   .pg-list li a { border-color: var(--lt-line); background: var(--lt-card); }
@@ -94,7 +94,7 @@
   .pg-proj small { color: var(--lt-muted); }
   .pg-all { border-color: var(--lt-line-strong); color: var(--lt-ink); }
   .pg-all:hover { background: var(--lt-ink); color: #fff; border-color: var(--lt-ink); }
-  .pg-impact { border-color: var(--lt-line); background: radial-gradient(50% 160% at 50% 130%, rgb(200 130 70 / .09), transparent 65%), linear-gradient(180deg, #ffffff, #f3f4f6); box-shadow: var(--lt-shadow); }
+  .pg-impact { border-color: var(--lt-line); background: radial-gradient(50% 160% at 50% 130%, rgb(200 130 70 / .09), transparent 65%), linear-gradient(180deg, #ffffff, #e9ebee); box-shadow: var(--lt-shadow); }
   .pg-impact-title { color: var(--lt-ink); }
   .pg-stat { border-left-color: var(--lt-line-strong); }
   .pg-stat-icon { color: var(--lt-teal); }
@@ -106,7 +106,7 @@
   .hs .hs-sub { color: var(--lt-muted); }
 
   /* Trusted by: the darker grey band */
-  .hs-night { color: var(--lt-ink); border-top: 1px solid var(--lt-line); background: linear-gradient(180deg, #e4e6ea, #dcdfe4); }
+  .hs-night { color: var(--lt-ink); border-top: 1px solid var(--lt-line); background: linear-gradient(180deg, #d6dde0, #cdd5d9); }
   .hs-brands::before { background: linear-gradient(180deg, transparent, rgb(17 24 39 / .22), transparent); }
   .hs-brands .hs-copy h2 { color: var(--lt-ink); }
   .hs-brands .hs-copy h2 em { color: var(--lt-teal); }
@@ -226,7 +226,7 @@
 
 /* ── Light: Portfolio mosaic + client-story cards ──────────────────────────── */
 :root[data-theme='light'] {
-  .hs-portfolio { background: #ececf0; }
+  .hs-portfolio { background: #e4e9eb; }
   .hp-head h2, .hp-head h2 strong { color: #111748; }
   .hp-sub { color: #3a3f5c; }
   .hp-sub b { color: #111748; }
@@ -234,6 +234,36 @@
   .hs-rule { opacity: .5; background-image: radial-gradient(circle, rgb(8 115 107 / .55) 1px, transparent 1.2px); }
   .hs-rule::after { background: var(--lt-teal); }
   .ft { --beam: 22 184 150; --beam-tip: #dffcf3; }
-  .hs-vt { --vt-panel: #f3f2ee; --vt-line: rgb(17 24 39 / .08); --vt-head: #121a54; --vt-muted: #5b6078; --vt-accent: #0b67b8; --vt-on: #fff; --vt-dot: rgb(17 24 39 / .22); background: #ececf0; }
+  .hs-vt { --vt-panel: #f3f2ee; --vt-line: rgb(17 24 39 / .08); --vt-head: #121a54; --vt-muted: #5b6078; --vt-accent: #0b67b8; --vt-on: #fff; --vt-dot: rgb(17 24 39 / .22); background: #e4e9eb; }
   .vt-panel { box-shadow: 0 24px 50px -36px rgb(17 24 39 / .35); }
+}
+
+/* Light: the whole page sits on one grey (cards and panels stay white). */
+:root[data-theme='light'] body, :root[data-theme='light'] { background: #e4e9eb; }
+
+/* ── Light: clearer structure, stronger contrast ─────────────────────────────
+   Sections alternate grey → white → grey so each one reads as its own block; cards stay white with a firmer shadow;
+   inactive service cards are no longer dimmed to mud; the testimonials panel is white, not beige. */
+:root[data-theme='light'] {
+  --lt-muted: #3b4452;
+  .pg { background: #e4e9eb; }
+  .hs-night, .hs-brands { background: #ffffff; border-top: 1px solid var(--lt-line); border-bottom: 1px solid var(--lt-line); }
+  .hs-portfolio { background: #eef2f4; }
+  .hs-vt { background: #e4e9eb; --vt-panel: #ffffff; --vt-line: rgb(17 24 39 / .14); --vt-muted: #3b4452; }
+  .vt-panel { border: 1px solid var(--lt-line); box-shadow: 0 28px 56px -34px rgb(17 24 39 / .45), 0 2px 6px -2px rgb(17 24 39 / .12); }
+
+  /* services: legible side cards, firmer heading */
+  .cs { --mute: #3b4452; }
+  .cs-head h2 { font-weight: 400; }
+  .cs-head h2 strong { font-weight: 900; }
+  .cs .cs-card { opacity: .9; }
+  .cs-slide[data-active='true'] .cs-card { opacity: 1; }
+  .cs-tilt img { filter: saturate(.95) brightness(.92); }
+  .cs-slide[data-active='true'] .cs-tilt img { filter: none; }
+  .cs-slide:not([data-active='true']) .cs-card:hover .cs-tilt img { filter: none; }
+  .cs-slide:not([data-active='true']) .cs-card h3 { color: #111748; }
+  .cs-tilt { box-shadow: 0 18px 36px -24px rgb(17 23 72 / .5), 0 0 0 1px rgb(17 24 39 / .1); }
+
+  /* white cards on grey: a firmer edge and shadow so they stand off the page */
+  .pg-panel, .pg-impact { border-color: rgb(17 24 39 / .18); box-shadow: 0 22px 44px -26px rgb(17 24 39 / .5), 0 2px 6px -2px rgb(17 24 39 / .12); }
 }
