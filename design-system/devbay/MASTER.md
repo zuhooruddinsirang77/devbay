@@ -28,7 +28,7 @@ Later files override earlier ones, and the homepage components carry their **own
 | Legacy base | `src/app/globals.css` (minified, long lines) | Whole site; many old 8–11px sizes live here |
 | Type scale | `src/app/typography.css` | Raises most legacy sizes to 11px; overrides some `globals.css` values |
 | Premium layer | `src/app/premium.css` | Loads last. Global tokens, the 12px small-text floor, contact-form text |
-| Homepage hero | `src/components/sections/hero.css` | `.dbh`; sized in `--u` (1 comp px at 1774px wide), re-flows below 1024px |
+| Homepage film | `src/components/sections/cinematic-film.css` | `.cine`; scroll film, dark in both themes |
 | Homepage sections | `home-sections.css` (`.hs`), `group.css` (`.pg`) | Trusted brands, projects deck, testimonials, globe/group |
 | Core services rail | `src/components/sections/core-services.css` | `.cs` |
 | Inner pages | `src/app/profile.css` | `.px`; components in `src/components/sections/Page.tsx` |
@@ -58,7 +58,7 @@ When a size looks wrong, check all layers; the winning rule is often not in the 
 
 | Scope | Token | Value |
 |---|---|---|
-| `.dbh` hero | `--teal` (bright accent), `--bg`, `--ink` | `#7ff3e6`, `#050a10`, `#fcfcfc` |
+| `.cine` film | `--cine-teal`, `--cine-bg` | `#7ff5e6`, `#010506` |
 | `.hs` sections | `--teal`, `--aqua`, `--ink`, `--muted` | `#08736b`, `#7ff3e6`, `#0a1a22`, `#53656b` |
 | `.pg` group | `--aqua` | `#7ff3e6` |
 
@@ -99,7 +99,7 @@ Four families, loaded with `next/font/google` in `src/app/layout.tsx`:
 | `--font-display` → `--font-heading` | Space Grotesk | Headings on internal and global pages |
 | `--font-text` → `--font-body` | DM Sans | Body text |
 | `--font-mono` → `--mono` | JetBrains Mono | Labels, numbers, eyebrows |
-| `--font-hero` | Figtree | Homepage hero, footer and the `.dbh` / `.ft` scopes |
+| `--font-hero` | Figtree | Homepage film text, buttons and footer |
 
 The original brief specified Satoshi only. Satoshi is still bundled (`src/fonts/Satoshi-Variable.woff2`) but **no stylesheet references it**. This was a deliberate change.
 
@@ -118,12 +118,12 @@ Homepage breakpoints in use (hero and section layers): ≤339, ≤399, ≤600, �
 
 Observed on the shipped homepage (not the brief's idealised values):
 
-- **Hero buttons** `.dbh-btn`: 12–14px radius, 48–52px tall on phones, white-on-teal primary and outline secondary.
-- **Round controls** `.dbh-round`, `.hs-round`, `.hs-close`: circular, **44×44** on touch layouts.
+- **Film buttons** `.cine-btn`: 50px tall pills, teal primary and outline secondary.
+- **Round controls** `.hs-round`, `.hs-close`: circular, **44×44** on touch layouts.
 - **Pager dots:** 28–32px wide × 44px tall hit areas around 8px dots (meets WCAG 2.5.8; deliberately not widened to 44 so the dots stay close together).
 - **Header (mobile):** logo link, "Get in Touch" pill and burger all 44px tall, aligned on one centre line.
-- **Panels / cards** (`.pg-panel`, `.dbh-features`, deck cards): 14–22px radius, translucent fill with `backdrop-filter` blur on some.
-- **Social rail** (`.dbh-social`, hero, ≥1024px only): vertical column on the hero's right edge, centred on the same axis as the slide-control buttons. 44×44 circular icon buttons with Simple Icons glyphs (`src/components/ui/SocialIcons.tsx`, CC0), a "Follow us" label on a dark capsule, and a hairline. Resting teal halo on every icon plus a pulse that travels hairline → icons every 5s; hover grows a teal fill, shows the network name, and nudges the glyph toward the pointer. Transform and opacity only; the wave, tooltip slide and pointer drift are off under `prefers-reduced-motion` (the static halo stays). **Profile URLs live in `socialLinks` in `src/data/site.ts`; an entry with an empty `href` shows its icon without a link.**
+- **Panels / cards** (`.pg-panel`, deck cards): 14–22px radius, translucent fill with `backdrop-filter` blur on some.
+- **Social rail** (`.dbh-social`, homepage film, ≥1024px only): vertical column on the hero's right edge, centred on the same axis as the slide-control buttons. 44×44 circular icon buttons with Simple Icons glyphs (`src/components/ui/SocialIcons.tsx`, CC0), a "Follow us" label on a dark capsule, and a hairline. Resting teal halo on every icon plus a pulse that travels hairline → icons every 5s; hover grows a teal fill, shows the network name, and nudges the glyph toward the pointer. Transform and opacity only; the wave, tooltip slide and pointer drift are off under `prefers-reduced-motion` (the static halo stays). **Profile URLs live in `socialLinks` in `src/data/site.ts`; an entry with an empty `href` shows its icon without a link.**
 - **Focus:** `:focus-visible` outline, aqua on dark surfaces (`.ft`), teal on light. Keep on every interactive element.
 - **Portfolio mosaic** (`.hs-portfolio`, `.hp-*`): 1360px grid, 20px gutters, 500px tiles, two wide over three. Tiles turn on their diagonal (`rotate3d(-1, 1, 0, 180deg)`, .8s ease-in-out, 1200px perspective): hover or keyboard focus with a pointer, tap with touch (one open at a time, plus a close button). Reduced motion cross-fades the faces. The five tiles are `featuredProjects` (the first five in `src/data/projects.ts`); each links to its case study.
 - **Client stories** (`.hs-vt`, `.vt-*`): three portrait cards, side cards tilted 4°, one active at a time.

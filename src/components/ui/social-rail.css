@@ -1,0 +1,55 @@
+/* "Follow us" rail on the right edge of the homepage film (desktop only). */
+.dbh-social { --u: calc(min(100vw, 2400px) / 1774); --teal: #7ff3e6; }
+.dbh-social { display: none; }
+@media (min-width: 1024px) and (min-height: 640px) {
+  .dbh-social {
+    --rw: max(40px, calc(50 * var(--u)));          /* width of .dbh-round */
+    --sw: max(44px, var(--rw));                     /* 44px minimum touch target */
+    position: absolute; z-index: 6; top: calc(50% - 40px); translate: 0 -50%;
+    right: calc(97 * var(--u) - (var(--sw) - var(--rw)) / 2 - 8px);
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  /* soft scrim so the label and icons stay legible over any photograph */
+  .dbh-social::after { content: ''; position: absolute; z-index: -1; inset: -34px -40px; border-radius: 999px; pointer-events: none; background: radial-gradient(closest-side, rgb(4 9 14 / .5), transparent); }
+  /* hairline + label, echoing the eyebrow's rule-and-caps treatment */
+  .dbh-social::before { content: ''; width: 1px; height: clamp(24px, 3vw, 40px); background: linear-gradient(180deg, transparent, rgb(255 255 255 / .65)); transform-origin: top; }
+  .dbh-social-label { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: rgb(255 255 255 / .88); text-shadow: 0 1px 8px rgb(0 0 0 / .6); transition: color .3s; }
+  .dbh-social:hover .dbh-social-label { color: var(--teal); }
+  /* icons grouped in one glass capsule so they read as a single control over any artwork */
+  .dbh-social ul { display: flex; flex-direction: column; gap: 8px; padding: 7px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(5 10 16 / .42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 30px -18px rgb(0 0 0 / .8); }
+  .dbh-social li { position: relative; }
+  .dbh-social-link { position: relative; display: grid; place-items: center; width: var(--sw); height: var(--sw); border: 1px solid rgb(255 255 255 / .55); border-radius: 50%; background: rgb(5 10 16 / .45); color: rgb(255 255 255 / .94); transition: border-color .25s, color .25s, transform .25s cubic-bezier(.22, 1, .36, 1); }
+  /* teal fill grows from the centre on hover / keyboard focus */
+  .dbh-social-link::before { content: ''; position: absolute; inset: -1px; border-radius: 50%; background: var(--teal); transform: scale(0); transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+  .dbh-social-link svg { position: relative; width: 18px; height: 18px; }
+  /* resting glow: a pre-rendered halo whose opacity (only) is animated, so it stays cheap */
+  .dbh-social-link::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none; opacity: .5; box-shadow: 0 0 0 1px rgb(127 243 230 / .45), 0 0 18px 3px rgb(127 243 230 / .6); transition: opacity .3s; }
+  .dbh-social::before { filter: drop-shadow(0 0 4px rgb(127 243 230 / .85)); }
+  /* dark capsule keeps the label readable over any slide artwork */
+  .dbh-social-label { padding: 12px 7px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(5 10 16 / .58); text-shadow: 0 0 10px rgb(127 243 230 / .5); }
+  a.dbh-social-link:hover::after, a.dbh-social-link:focus-visible::after { opacity: 1; animation: none; }
+  a.dbh-social-link:hover, a.dbh-social-link:focus-visible { animation: none; border-color: var(--teal); color: #03211f; transform: translateY(-2px); }
+  a.dbh-social-link:hover::before, a.dbh-social-link:focus-visible::before { transform: scale(1); }
+  a.dbh-social-link:active { transform: translateY(0) scale(.94); }
+  /* network name, slides out to the left of the icon */
+  .dbh-social-tip { position: absolute; top: 50%; right: calc(100% + 14px); translate: 8px -50%; padding: 7px 12px; border: 1px solid rgb(255 255 255 / .22); border-radius: 8px; background: rgb(5 10 16 / .92); font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: .02em; white-space: nowrap; color: #fff; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, translate .3s cubic-bezier(.22, 1, .36, 1), visibility 0s .3s; }
+  .dbh-social li:hover .dbh-social-tip, .dbh-social li:has(.dbh-social-link:focus-visible) .dbh-social-tip { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: .05s, .05s, 0s; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  /* entrance: hairline draws down, then the icons rise in one after another */
+  .dbh-social::before { animation: dbh-social-draw .8s cubic-bezier(.22, 1, .36, 1) .5s both; }
+  .dbh-social-label { animation: dbh-social-fade .8s ease .8s both; }
+  .dbh-social li { animation: dbh-social-in .8s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(.95s + var(--i, 0) * 90ms); }
+  /* glow wave: starts on the hairline, then passes down each icon in turn, then rests (loops every 5s) */
+  .dbh-social::before { animation: dbh-social-draw .8s cubic-bezier(.22, 1, .36, 1) .5s both, dbh-social-line 5s ease-in-out 1.6s infinite; }
+  .dbh-social-link { animation: dbh-social-ring 5s ease-in-out infinite; animation-delay: calc(1.85s + var(--i, 0) * .4s); }
+  .dbh-social-link::after { animation: dbh-social-halo 5s ease-in-out infinite; animation-delay: calc(1.85s + var(--i, 0) * .4s); }
+  @keyframes dbh-social-line { 0%, 40%, 100% { opacity: .75; } 8% { opacity: 1; } }
+  @keyframes dbh-social-halo { 0%, 34%, 100% { opacity: .5; } 12% { opacity: 1; } }
+  @keyframes dbh-social-ring { 0%, 34%, 100% { border-color: rgb(255 255 255 / .55); } 12% { border-color: rgb(127 243 230 / .95); } }
+  @keyframes dbh-social-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes dbh-social-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dbh-social-in { from { opacity: 0; transform: translateX(14px) scale(.9); } to { opacity: 1; transform: none; } }
+  /* the glyph follows the pointer slightly (set from SocialRail.tsx) */
+  .dbh-social-link svg { translate: var(--mx, 0) var(--my, 0); transition: translate .25s cubic-bezier(.22, 1, .36, 1); }
+}

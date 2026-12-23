@@ -1,4 +1,4 @@
-/* Shared theme switch, dark logo treatment and hero image selection.
+/* Shared theme switch, and dark logo treatment.
    The page palette and light surfaces live in light-theme.css. */
 /* ── Toggle (both themes) ─────────────────────────────────────────────── */
 .theme-toggle { position: relative; flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; overflow: hidden; transition: background .25s, color .25s, border-color .25s, transform .25s cubic-bezier(.22, 1, .36, 1); }
@@ -13,14 +13,6 @@
 @media (prefers-reduced-motion: reduce) { .theme-toggle, .theme-toggle svg { transition: none; } .theme-toggle:hover { transform: none; } }
 
 /* Toggle in each context (dark look) */
-.dbh-theme { display: none; }
-@media (min-width: 1024px) {
-  .dbh-theme { display: inline-grid; position: absolute; z-index: 6; left: calc(1485 * var(--u) - 58px); top: calc(22 * var(--u) + (max(56 * var(--u), 44px) - 44px) / 2); border-color: rgb(255 255 255 / .9); background: rgb(5 10 16 / .25); color: #fff; }
-  .dbh-theme:hover { background: var(--teal); border-color: var(--teal); color: #03211f; }
-}
-@media (min-width: 600px) and (max-width: 1023px) {
-  .dbh-theme { display: inline-grid; position: absolute; z-index: 6; right: 222px; top: 35px; border-color: rgb(255 255 255 / .8); background: rgb(5 10 16 / .3); color: #fff; }
-}
 .header-theme { color: #c9dedb; border-color: rgb(255 255 255 / .35); }
 .header-theme:hover { background: var(--aqua); border-color: var(--aqua); color: #04161a; }
 .menu-theme { margin-left: auto; margin-right: 12px; color: var(--on-dark); border-color: rgb(255 255 255 / .35); }
@@ -33,22 +25,7 @@
 ::view-transition-new(root) { z-index: 2; }
 
 /* Both navbars sit on dark backgrounds in either theme. */
-:root .dbh-logo img, :root .brand-logo img, :root:not([data-theme='light']) .ft-brand img {
+:root .brand-logo img, :root:not([data-theme='light']) .ft-brand img {
   filter: brightness(1.9) saturate(1.4) contrast(1.1) drop-shadow(0 0 8px rgb(127 243 230 / .55)) drop-shadow(0 0 22px rgb(127 243 230 / .3));
-}
-
-/* ── Light-toned hero artwork (slides that define `lightImage`) ──────────── */
-.dbh-img-light { display: none; }
-:root[data-theme='light'] .dbh-image[data-swap] { display: none; }
-:root[data-theme='light'] .dbh-img-light { display: block; }
-@media (min-width: 1024px) {
-  :root[data-theme='light'] {
-    /* pale artwork blends into the page: no hard panel, just a soft fade behind the copy */
-    .dbh-has-light .dbh-shade { clip-path: none; background: linear-gradient(90deg, rgb(var(--lt-hero)) 0%, rgb(var(--lt-hero) / .97) 34%, rgb(var(--lt-hero) / .62) 47%, rgb(var(--lt-hero) / 0) 62%); }
-    .dbh-slide-3.dbh-has-light .dbh-shade { background: linear-gradient(90deg, rgb(var(--lt-hero)) 0%, rgb(var(--lt-hero) / .97) 36%, rgb(var(--lt-hero) / .7) 50%, rgb(var(--lt-hero) / 0) 72%); }
-    .dbh-has-light .dbh-image { inset: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; -webkit-mask-image: none; mask-image: none; object-position: 62% 50%; }
-    .dbh-slide-2.dbh-has-light .dbh-image { inset: 0 0 0 auto !important; width: 58% !important; object-position: center; }
-    .dbh-slide-2.dbh-has-light .dbh-shade { background: linear-gradient(90deg, rgb(var(--lt-hero)) 0%, rgb(var(--lt-hero) / .98) 42%, rgb(var(--lt-hero) / .55) 51%, rgb(var(--lt-hero) / 0) 64%); }
-  }
 }
 

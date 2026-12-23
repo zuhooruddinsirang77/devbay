@@ -6,68 +6,8 @@ export const navigation = [
   { label: 'Global Presence', href: '/#group' },
   { label: 'Careers', href: '/careers' },
 ];
-export type HeroIcon = 'box' | 'layers' | 'bars' | 'chart' | 'gauge' | 'cpu' | 'code' | 'cloud';
-export type HeroSlide = {
-  /** Heading lines. A part with `accent` renders teal; a line with `light` renders in the thin weight. */
-  title: { parts: { text: string; accent?: boolean }[]; light?: boolean }[];
-  text: string;
-  /** Heading size in comp pixels (default 76). Each comp sets its own headline scale. */
-  titleSize?: number;
-  /** Optional paragraph wrap width in comp pixels; without it the lines are balanced. */
-  textWidth?: number;
-  primary: { label: string; href: string; icon: 'arrow' | 'arrow-up-right' };
-  secondary: { label: string; href: string };
-  features: { icon: HeroIcon; line1: string; line2: string }[];
-  image: string;
-  /** Optional light-toned artwork (pale background) shown instead of `image` in the light theme. Without it the dark art is used. */
-  lightImage?: string;
-  alt: string;
-};
-export const heroNav = navigation;
 /** The mobile menu has room for the two pages the desktop bar leaves to the hero buttons and the footer. */
 export const mobileNavigation = [navigation[0], { label: 'About Us', href: '/about' }, { label: 'Services', href: '/services' }, ...navigation.slice(1)];
-export const slides: HeroSlide[] = [
-  {
-    title: [{ parts: [{ text: 'Build & ' }, { text: 'Scale', accent: true }] }, { parts: [{ text: 'Digital Products' }] }],
-    text: 'Technology that helps businesses grow, compete and create real impact.',
-    primary: { label: 'Explore Our Services', href: '/services', icon: 'arrow-up-right' },
-    secondary: { label: 'See How We Work', href: '/about' },
-    features: [
-      { icon: 'layers', line1: 'Product', line2: 'Development' },
-      { icon: 'cloud', line1: 'Cloud &', line2: 'Modernization' },
-      { icon: 'chart', line1: 'Business', line2: 'Growth' },
-    ],
-    image: '/images/hero/devbay-hero-1.webp',
-    alt: 'A laptop showing a rising growth chart in front of a glowing globe, cloud, settings, analytics and database icons',
-  },
-  {
-    title: [{ parts: [{ text: 'From Idea' }] }, { parts: [{ text: 'to Scale', accent: true }] }],
-    text: 'User-centric products, from strategy and design to launch and beyond.',
-    textWidth: 600,
-    primary: { label: 'Explore Product Development', href: '/services/website-software', icon: 'arrow-up-right' },
-    secondary: { label: 'See Our Work', href: '/work' },
-    features: [
-      { icon: 'box', line1: 'Product', line2: 'Strategy' },
-      { icon: 'layers', line1: 'UX &', line2: 'Design' },
-      { icon: 'code', line1: 'Engineering', line2: '& Launch' },
-    ],
-    image: '/images/hero/devbay-hero-2.webp',
-    alt: 'A glowing cloud of servers on a platform, ringed by code, mobile, database, settings, network and security icons',
-  },
-  {
-    title: [{ parts: [{ text: 'Technology That' }] }, { parts: [{ text: 'Grows Business', accent: true }] }],
-    text: 'One partner to build, enhance and scale your platforms.',
-    primary: { label: 'Explore Our Services', href: '/services', icon: 'arrow' },
-    secondary: { label: 'See Our Work', href: '/work' },
-    features: [
-      { icon: 'box', line1: 'Build', line2: 'Products' },
-      { icon: 'layers', line1: 'Enhance', line2: 'Platforms' },
-      { icon: 'bars', line1: 'Scale', line2: 'For Growth' },
-    ],
-    image: '/images/hero/devbay-hero-3.webp',
-    alt: 'A glowing light bulb leading up a path of code, settings and rocket icons to a city skyline and a rising arrow',
-  },
-];
 /** Figures from the DevBay Corporate Profile 2026. */
 export const groupStats = [
   { value: 400, suffix: '+', label: 'IT Projects Globally', icon: 'globe' },

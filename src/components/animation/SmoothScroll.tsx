@@ -14,7 +14,10 @@ export default function SmoothScroll() {
       lenis.on('scroll', ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);
-      cleanup = () => { gsap.ticker.remove(tick); lenis.destroy(); };
+      // Instant jumps (film chapters) go through Lenis, which would otherwise carry on with its own momentum.
+      const jump = (event: Event) => { event.preventDefault(); lenis.scrollTo((event as CustomEvent<number>).detail, { immediate: true, force: true }); };
+      window.addEventListener('devbay:jump', jump);
+      cleanup = () => { window.removeEventListener('devbay:jump', jump); gsap.ticker.remove(tick); lenis.destroy(); };
     });
     return () => { disposed = true; cleanup?.(); };
   }, [path]);

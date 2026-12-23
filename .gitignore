@@ -22,3 +22,10 @@ Thumbs.db
 .idea/
 coverage/
 .vercel/
+
+# source footage and film working files (the site uses public/cinematic)
+/*.zip
+/*.mp4
+/clips.txt
+/public/*.mp4
+/public/frames/

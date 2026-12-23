@@ -27,7 +27,8 @@ TEST_URL=http://localhost:3002 npm run test:e2e
 
 | What | File |
 |---|---|
-| Hero slides, navigation, services, countries on the globe, client logos, testimonials, social links | `src/data/site.ts` |
+| Navigation, services, countries on the globe, client logos, testimonials, social links | `src/data/site.ts` |
+| Homepage film captions, timing and framing | `src/components/sections/CinematicFilm.tsx` (frames in `public/cinematic`) |
 | Projects and case studies (each gets a page at `/work/<slug>`) | `src/data/projects.ts` |
 | Company story, figures, founders, team, advisors, industries, white-label products, tech stack, email and offices | `src/data/company.ts` |
 

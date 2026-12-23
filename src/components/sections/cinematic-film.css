@@ -1,0 +1,75 @@
+/* Homepage scroll film. Every rule sits under .cine, so nothing here reaches the other sections. The film is dark in both
+   themes; only the colour behind the stage changes, to match the top of the next section (.pg) when the stage shrinks. */
+.cine {
+  --cine-bg: #010506; --cine-teal: #7ff5e6; --cine-g: clamp(18px, 4.5vw, 72px);
+  --next: #050a10;  /* top of the next section */
+  position: relative; height: 1780vh; background: var(--next); color: #fff; color-scheme: dark;
+  font: 17px/1.55 var(--font-hero), system-ui, sans-serif;
+}
+:root[data-theme='light'] .cine { --next: #fff; }
+.cine * { min-width: 0; }
+.cine :is(.cine-btn, .cine-skip, .cine-dots a):focus-visible { outline: 3px solid var(--cine-teal); outline-offset: 4px; }
+:is(.cine-skip, .cine-dots a):focus-visible { border-radius: 6px; }
+
+.cine-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; will-change: transform; }
+/* The poster is the film's first frame, already zoomed (1.05) and shifted (17%). It is placed exactly where the canvas draws
+   that frame (CLIPS[0] and put() in CinematicFilm.tsx), so nothing moves when the film takes over. */
+.cine-stage { background: var(--cine-bg) url('/cinematic/poster-laptop-hd.jpg') 67% 50% / cover no-repeat; }
+@media (max-aspect-ratio: 999/1000) {
+  .cine-stage {
+    --mid: 36svh;  /* middle of the picture; it is 94.42vw tall and its edges fade over 20.77vw */
+    background:
+      linear-gradient(180deg, #010506, #01050600) 0 calc(var(--mid) - 47.21vw) / 100% 20.77vw no-repeat,
+      linear-gradient(0deg, #010506, #01050600) 0 calc(var(--mid) + 26.44vw) / 100% 20.77vw no-repeat,
+      var(--cine-bg) url('/cinematic/poster-laptop-hd.jpg') 95.4% calc(var(--mid) - 44.96vw) / 159.86% auto no-repeat;
+  }
+}
+.cine-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cine-stage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #010506d9, #01050600 52%), linear-gradient(0deg, #010506d9, #01050600 45%); pointer-events: none; }
+
+.cine-cap { position: absolute; z-index: 2; left: var(--cine-g); bottom: clamp(84px, 12vh, 130px); width: min(max(760px, 62vw), calc(100% - var(--cine-g) * 2)); opacity: 0; visibility: hidden; }
+.cine-cap:first-of-type { opacity: 1; visibility: visible; }
+.cine .cine-cap :is(h1, h2) {
+  /* same headline style as the sections below (.pg h2) */
+  margin: 0; max-width: none; color: #fff; font-family: var(--font-hero), 'Segoe UI', sans-serif !important; font-weight: 650; font-size: clamp(38px, 6.2vw, 104px); line-height: 1.02;
+  letter-spacing: -.02em; text-wrap: balance;
+}
+.cine-w { display: inline-block; }
+.cine .cine-cap em { display: block; font-style: normal; color: var(--cine-teal); }
+.cine .cine-cap p { max-width: 460px; margin: 20px 0 24px; font-size: clamp(17px, 1.35vw, 21px); color: #dcebe9; }
+.cine-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.cine .cine-btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 99px; font-weight: 650; border: 1px solid #ffffff55; background: #0207087a; font-size: 16px; color: #fff; transition: transform .3s, background .3s; }
+.cine .cine-btn:hover { transform: translateY(-2px); }
+.cine .cine-btn-teal { background: var(--cine-teal); color: #04211e; border-color: var(--cine-teal); }
+
+.cine-word { position: absolute; z-index: 2; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); align-items: center; justify-items: center; font: 800 20vw/1 var(--font-hero), 'Segoe UI', sans-serif; opacity: 0; visibility: hidden; pointer-events: none; }
+.cine-dots { position: absolute; z-index: 3; left: var(--cine-g); right: var(--cine-g); bottom: 28px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+.cine-skip { position: absolute; z-index: 3; right: var(--cine-g); bottom: 84px; padding: 12px 0; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; }
+.cine-dots a { position: relative; padding: 12px 0 0; border-top: 2px solid #ffffff2e; font-size: clamp(12px, 1.4vw, 14px); color: #c9dcda; }
+.cine-dots a::before { content: ''; position: absolute; top: -2px; left: 0; width: 100%; height: 2px; background: var(--cine-teal); transform: scaleX(var(--p, 0)); transform-origin: 0 0; }
+.cine-load { position: absolute; z-index: 3; right: var(--cine-g); bottom: 128px; font-size: 14px; color: #c9dcda; transition: opacity .5s; }
+
+@media (max-width: 700px) {
+  .cine { height: 1350vh; }
+  .cine-dots { gap: 6px; right: calc(var(--cine-g) + 96px); }
+  .cine-dots a { padding: 16px 0; }
+  .cine-dots span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .cine-skip { bottom: 20px; }
+  .cine-stage::after { background: linear-gradient(0deg, #010506f2 22%, #01050600 62%); }
+  .cine .cine-cap :is(h1, h2) { font-size: clamp(30px, 9.7vw, 48px); }  /* at most three lines on any phone */
+  .cine-load { display: none; }
+  .cine .cine-btn { padding: 0 18px; }
+}
+
+/* No scroll film: one screen with the poster and the first caption. */
+@media (prefers-reduced-motion: reduce) {
+  .cine { height: auto; }
+  .cine-stage { position: relative; will-change: auto; }
+  .cine-dots, .cine-skip { display: none; }
+  .cine .cine-btn { transition: none; }
+}
+@media (scripting: none) {
+  .cine { height: auto; }
+  .cine-stage { position: relative; }
+  .cine-dots, .cine-skip { display: none; }
+}

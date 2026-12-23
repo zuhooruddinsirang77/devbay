@@ -9,11 +9,11 @@ for (const width of widths) {
   test(`homepage fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 }); await calm(page);
     const errors: string[] = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto('/'); await page.locator('.dbh .swiper-initialized').waitFor();
+    await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-    await expect(page.locator('.dbh .swiper-slide-active .dbh-actions')).toBeInViewport();
-    await expect(page.locator('.header')).toHaveAttribute('inert', '');
+    await expect(page.locator('.cine-cap .cine-row').first()).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('.header')).toBeInViewport();
     expect(errors).toEqual([]);
   });
   // The header is `position: fixed`, so a control pushed off its edge never shows up as page overflow. Check the controls themselves.
@@ -50,25 +50,112 @@ for (const theme of ['dark', 'light']) {
   });
 }
 
-test('hero: next, previous and paused playback', async ({ page }) => {
-  await calm(page); await page.goto('/');
-  const current = page.locator('.dbh .swiper-slide-active');
-  const button = (name: string) => page.locator('.dbh-controls-global').getByRole('button', { name, exact: true });
-  await expect(current).toContainText('Digital Products');
-  await button('Next slide').click(); await expect(current).toContainText('From Idea');
-  await button('Next slide').click(); await expect(current).toContainText('Grows Business');
-  await button('Previous slide').click(); await expect(current).toContainText('From Idea');
-  await expect(button('Play slides')).toBeVisible();
+/** Scrolls to a position in the film (0–1). */
+const film = (page: Page, p: number) => page.evaluate(n => { const f = document.querySelector<HTMLElement>('#film')!; scrollTo({ top: f.offsetTop + (f.offsetHeight - innerHeight) * n, behavior: 'instant' }); }, p);
+const STORY = [[-1, .42, 'Build & scale digital products.'], [.52, .88, 'Every great product has a beginning.'], [1.18, 1.9, 'It starts with a spark.'], [2.16, 2.93, 'You bring the idea.'], [3.16, 3.93, 'We give it a shape.'], [4.2, 4.93, 'We make it think.'], [5.5, 5.95, 'We put it in their hands.'], [6.34, 6.95, 'Then it grows.'], [7.74, 8.29, 'The next story is yours.']] as const;
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`film: every caption is whole for half of its time at ${viewport.width}px`, async ({ page }) => {
+    test.setTimeout(90000); await page.setViewportSize(viewport); await page.goto('/');
+    for (const [from, to, sentence] of STORY) for (const share of from < 0 ? [0, .84] : [.33, .84]) {
+      const start = Math.max(from, 0); await film(page, (start + (to - start) * share) / 8 * .965);
+      const heading = page.getByRole('heading', { name: sentence, exact: true }), caption = page.locator('.cine-cap').filter({ has: heading });
+      await expect.poll(() => caption.evaluate(e => Math.min(...[e, ...e.querySelectorAll('.cine-w, p, .cine-row')].map(n => +getComputedStyle(n).opacity))), { message: `${sentence} ${share}` }).toBe(1);
+      const rows = await caption.locator('.cine-w').evaluateAll(w => new Set(w.map(e => (e as HTMLElement).offsetTop)).size); expect(rows, sentence).toBeLessThanOrEqual(3);
+      const [box, bar] = [await caption.boundingBox(), await page.locator('.cine-dots').boundingBox()]; expect(box!.y + box!.height).toBeLessThan(bar!.y);
+    }
+    await film(page, 7.2 / 8 * .965); await expect(page.locator('.cine-word')).toHaveCSS('opacity', '1');
+    await film(page, 1); await expect(page.locator('.cine-stage')).toHaveCSS('border-radius', '34px');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+  test(`film: slow or fast, up or down, captions never overlap at ${viewport.width}px`, async ({ page }) => {
+    test.setTimeout(90000); await page.setViewportSize(viewport); await page.goto('/'); await page.waitForLoadState('networkidle');
+    const result = await page.evaluate(async () => {
+      const film = document.querySelector<HTMLElement>('#film')!, length = film.offsetHeight - innerHeight, layers = [...film.querySelectorAll<HTMLElement>('.cine-cap, .cine-word')];
+      const seen = new Set<number>(); let most = 0;
+      const sweep = (from: number, to: number, ms: number) => new Promise<void>(done => {
+        const t0 = performance.now(), step = () => {
+          const k = Math.min(1, (performance.now() - t0) / ms); scrollTo({ top: length * (from + (to - from) * k), behavior: 'instant' });
+          const on = layers.filter(l => getComputedStyle(l).visibility === 'visible' && +getComputedStyle(l).opacity > 0); on.forEach(l => seen.add(layers.indexOf(l))); most = Math.max(most, on.length);
+          if (k < 1) requestAnimationFrame(step); else done();
+        }; step();
+      });
+      await sweep(0, 1, 12000); const down = seen.size; seen.clear(); await sweep(1, 0, 12000); const up = seen.size;
+      for (let n = 0; n < 3; n++) { await sweep(0, 1, 700); await sweep(1, 0, 700); }
+      return { most, down, up };
+    });
+    expect(result).toEqual({ most: 1, down: 10, up: 10 });
+    await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('.cine-cap:visible')).toHaveCount(1);
+  });
+}
+test('film: chapter bar jumps, even against scroll momentum', async ({ page }) => {
+  await page.goto('/'); await page.waitForLoadState('networkidle');
+  await page.mouse.move(500, 300); await page.mouse.wheel(0, 900);
+  await page.locator('.cine-dots').getByText('World').click(); await page.waitForTimeout(1500);
+  expect(await page.evaluate(() => { const f = document.querySelector<HTMLElement>('#film')!; return scrollY / (f.offsetHeight - innerHeight); })).toBeCloseTo(7.3 / 8 * .965, 2);
 });
-test('hero advances by itself', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('.dbh .swiper-slide-active')).toContainText('From Idea', { timeout: 12000 });
+test('film: skip intro goes to the next section', async ({ page }) => {
+  await page.goto('/'); await page.locator('.cine-skip').focus(); await page.keyboard.press('Enter');
+  await expect.poll(() => page.locator('#film + *').evaluate(e => Math.round(e.getBoundingClientRect().top))).toBe(84);
+  await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement!.closest('#group'))).toBe(true);
 });
-test('header appears once the hero has scrolled away, and hides again', async ({ page }) => {
-  await calm(page); await page.goto('/');
-  await expect(page.locator('.header')).toHaveAttribute('inert', '');
-  await page.locator('#services').scrollIntoViewIfNeeded(); await expect(page.locator('.header')).not.toHaveAttribute('inert', '');
-  await page.evaluate(() => scrollTo(0, 0)); await expect(page.locator('.header')).toHaveAttribute('inert', '');
+test('film: frame files are cached for a year', async ({ request }) => {
+  expect((await request.head('/cinematic/f/11a.json?v=6')).headers()['cache-control']).toBe('public, max-age=31536000, immutable');
+});
+test('film: buttons lead to the real pages', async ({ page }) => {
+  await page.goto('/'); const link = (name: string) => page.locator('.cine-cap a', { hasText: name });
+  await expect(link('Explore our services')).toHaveAttribute('href', '/services');
+  await expect(link('Start your story')).toHaveAttribute('href', '/contact');
+  await expect(link('See our work')).toHaveCount(2); for (const work of await link('See our work').all()) await expect(work).toHaveAttribute('href', '/work');
+});
+test('film: the space behind the card matches the next section', async ({ page }) => {
+  for (const [theme, color] of [['dark', 'rgb(5, 10, 16)'], ['light', 'rgb(255, 255, 255)']]) {
+    await page.goto('/about'); await page.evaluate(t => localStorage.setItem('devbay-theme', t), theme); await page.goto('/');
+    await expect(page.locator('#film')).toHaveCSS('background-color', color);
+    const next = await page.locator('.pg').evaluate(e => { const s = getComputedStyle(e); return s.backgroundImage + s.backgroundColor; });
+    expect(next.match(/rgb\([^)]*\)/)![0]).toBe(color);
+  }
+});
+test('film: leaving the page stops the loop and closes every decoded frame', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { bitmaps: number; draws: number }; w.bitmaps = 0; w.draws = 0;
+    const create = window.createImageBitmap.bind(window) as (b: Blob) => Promise<ImageBitmap>, close = ImageBitmap.prototype.close, draw = CanvasRenderingContext2D.prototype.fillRect;
+    window.createImageBitmap = (async (b: Blob) => { const r = await create(b); w.bitmaps++; return r; }) as typeof window.createImageBitmap;
+    ImageBitmap.prototype.close = function () { w.bitmaps--; return close.call(this); };
+    const Native = window.Image, images: HTMLImageElement[] = []; (window as unknown as { images: HTMLImageElement[] }).images = images;
+    window.Image = class extends Native { constructor() { super(); images.push(this); } };
+    CanvasRenderingContext2D.prototype.fillRect = function (...a) { if (this.canvas.closest('#film') || !this.canvas.isConnected) w.draws++; return draw.apply(this, a); };
+  });
+  const counts = () => page.evaluate(() => { const w = window as unknown as { bitmaps: number; draws: number }; return [w.bitmaps, w.draws]; });
+  await page.goto('/'); await page.waitForLoadState('networkidle');
+  for (const at of [.05, .2, .4, .6, .8, 0]) { await film(page, at); await page.waitForTimeout(400); }
+  expect((await counts())[0]).toBeGreaterThan(5);
+  const hd = await page.evaluateHandle(() => (window as unknown as { images: HTMLImageElement[] }).images.filter(i => i.src.includes('laptop-hd')));
+  const stills = () => hd.evaluate(list => list.map(i => [!!i.onload, i.getAttribute('src') ?? '']));
+  expect(await stills()).toEqual([[true, '/cinematic/laptop-hd.webp']]);
+  await page.locator('.cine-cap a', { hasText: 'Explore our services' }).click(); await expect(page).toHaveURL('/services');
+  await expect(page.locator('#film')).toHaveCount(0); await page.waitForTimeout(500);
+  const [open, draws] = await counts(); expect(open).toBe(0);
+  expect(await stills()).toEqual([[false, '']]);
+  await page.waitForTimeout(500); expect((await counts())[1]).toBe(draws);
+});
+test('film: reduced motion or no JavaScript shows the poster with the first caption', async ({ browser, baseURL }) => {
+  for (const options of [{ reducedMotion: 'reduce' as const }, { javaScriptEnabled: false }]) {
+    const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 }, ...options }), page = await context.newPage(); await page.goto('/');
+    expect((await page.locator('#film').boundingBox())!.height).toBe(900);
+    await expect(page.locator('.cine-stage')).toHaveCSS('background-image', /poster-laptop-hd/);
+    await expect(page.locator('.cine-cap:visible')).toHaveCount(1); await expect(page.locator('h1')).toBeVisible();
+    await context.close();
+  }
+});
+test('section links land on their section below the film', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const top = (id: string) => page.locator('#' + id).evaluate(e => Math.round(e.getBoundingClientRect().top));
+  for (const id of ['impact', 'group', 'clients', 'testimonials']) {
+    await page.goto('/about'); await page.goto('/#' + id);
+    await expect.poll(() => top(id), { message: id }).toBeLessThan(260); expect(await top(id), id).toBeGreaterThan(-20);
+  }
+  await page.goto('/'); await page.locator('.header nav').getByRole('link', { name: 'Global Presence' }).click();
+  await expect.poll(() => top('group')).toBeLessThan(120);
 });
 
 test('headings play on every scroll down and never move on the way up', async ({ page }) => {
@@ -132,16 +219,6 @@ test('mobile menu opens, escapes, restores focus and scroll, and navigates', asy
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe('hidden');
   await open.click(); await page.getByRole('dialog').getByRole('link', { name: /Services/ }).click();
   await expect(page).toHaveURL('/services'); await expect(page.getByRole('dialog')).not.toBeVisible();
-});
-test('mobile hero supports touch swipe', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
-  const page = await context.newPage(); await page.goto('/'); await page.locator('.dbh .swiper-initialized').waitFor();
-  const cdp = await context.newCDPSession(page);
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 330, y: 230 }] });
-  for (let x = 300; x >= 60; x -= 30) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 230 }] });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  await expect(page.locator('.dbh .swiper-slide-active')).toContainText('From Idea');
-  await context.close();
 });
 
 test('ecosystem tabs work from the keyboard', async ({ page }) => {

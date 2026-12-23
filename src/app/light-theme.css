@@ -1,5 +1,5 @@
 /* Light mode shares the same navigation, spacing and action colors on every route.
-   Keep the full-width hero's artwork, typography and controls in hero.css. */
+   The homepage film is dark in both themes (sections/cinematic-film.css). */
 :root[data-theme='light'] {
   color-scheme: light;
   --lt-ink: #102f38;
@@ -343,10 +343,7 @@
 /* Glow filter is for dark bars; on white use the same deep-teal treatment as the footer logo. */
 :root[data-theme='light']:root .header .brand-logo img { filter: brightness(.5) saturate(1.9) contrast(1.2); }
 
-/* Light theme shows the white site header over the hero, so the hero's own dark nav row is hidden. */
-:root[data-theme='light'] .dbh-top { display: none; }
-
-/* Light-theme nav links use the dark hero nav's type exactly (hero.css .dbh-nav-link): Figtree, 500, same scaled size. */
+/* Light-theme nav links are set in Figtree 500 and scale with the screen. */
 :root[data-theme='light']:root body .header nav a,
 :root[data-theme='light']:root body .header nav a[aria-current] {
   font-family: var(--font-hero), 'Segoe UI', sans-serif;
